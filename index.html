@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGIYA! Tech Store — Hardware, Componentes y Periféricos en Bolivia</title>
+    <!-- Favicon oficial DIGIYA! (bolsa naranja con Bs.) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Cpath d='M23 23V18a9 9 0 0 1 18 0v5' fill='none' stroke='%23F97316' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M14 23h36l4 27a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4l4-27z' fill='none' stroke='%23F97316' stroke-width='5' stroke-linejoin='round'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='16' fill='%23FFFFFF'%3EBs.%3C/text%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        base: '#0A0A0A',
+                        surface: '#141414',
+                        surfaceHover: '#1B1B1B',
+                        borderSubtle: '#262626',
+                        brandOrange: '#F97316',
+                        brandOrangeHover: '#EA580C',
+                        brandFire: '#DC2626',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F5F5F5;
+        }
+        .scroll-clean::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .scroll-clean::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        .scroll-clean::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 9999px;
+        }
+        .scroll-clean::-webkit-scrollbar-thumb:hover {
+            background: #F97316;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fire-glow {
+            box-shadow: 0 0 28px -6px rgba(249, 115, 22, 0.28), 0 0 12px -4px rgba(220, 38, 38, 0.22);
+        }
+        body.admin-mode header {
+            top: 69px;
+        }
+
+        /* =========================================
+           LOGO OFICIAL DIGIYA! — RESPIRACIÓN NEÓN
+           ========================================= */
+        @keyframes digiyaNeonBreath {
+            0%, 100% {
+                filter: drop-shadow(0 0 3px rgba(249, 115, 22, 0.45)) drop-shadow(0 0 9px rgba(249, 115, 22, 0.25));
+            }
+            50% {
+                filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.92)) drop-shadow(0 0 16px rgba(249, 115, 22, 0.58));
+            }
+        }
+        @keyframes bangDotPulse {
+            0%, 100% {
+                opacity: 0.85;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.18);
+            }
+        }
+        .digiya-logo-neon {
+            animation: digiyaNeonBreath 3s ease-in-out infinite;
+            transition: transform 0.25s ease;
+        }
+        .group:hover .digiya-logo-neon {
+            transform: scale(1.03);
+            filter: drop-shadow(0 0 8px rgba(249, 115, 22, 1)) drop-shadow(0 0 22px rgba(249, 115, 22, 0.72));
+        }
+        .digiya-bang-dot {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: bangDotPulse 3s ease-in-out infinite;
+        }
+
+        /* =========================================
+           DESTELLO METÁLICO EN BOTONES PRINCIPALES
+           ========================================= */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+        .btn-shimmer:hover::after {
+            left: 140%;
+        }
+
+        /* =========================================
+           ENTRADA HERO, TRANSICIÓN DE VISTAS Y OLA
+           ========================================= */
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-stagger-1 { animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+        .hero-stagger-2 { animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+        .hero-stagger-3 { animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+        .hero-stagger-4 { animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both; }
+
+        @keyframes floatDown {
+            0%, 100% { transform: translateY(0); opacity: 0.75; }
+            50% { transform: translateY(6px); opacity: 1; }
+        }
+        .scroll-hint-float {
+            animation: floatDown 2.2s ease-in-out infinite;
+        }
+
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-enter {
+            animation: viewFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Tarjetas estilo Cyrex con aparición en ola */
+        .product-card {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease,
+                        background-color 0.25s ease;
+        }
+        .product-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .product-card.is-visible:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px -10px rgba(249, 115, 22, 0.30);
+        }
+
+        .card-hover-glow {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .card-hover-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -10px rgba(249, 115, 22, 0.25);
+        }
+
+        @keyframes cartBadgePop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.38); }
+            100% { transform: scale(1); }
+        }
+        .cart-badge-pop {
+            animation: cartBadgePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col antialiased selection:bg-brandOrange selection:text-white">
+
+    <!-- CINTA SUPERIOR DEMO (PLAN PRO) -->
+    <div class="bg-surface border-b border-borderSubtle text-xs py-2 px-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="bg-gradient-to-r from-brandOrange to-brandFire text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded tracking-wider shrink-0">
+                    Plan Pro
+                </span>
+                <p class="truncate text-neutral-400">
+                    Muestra funcional de <strong class="text-white">DIGIYA!</strong> • Adaptable a planes Estándar y Básico
+                </p>
+            </div>
+            <button onclick="openPlansModal()" class="text-brandOrange hover:text-white font-semibold text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0">
+                Ver Planes →
+            </button>
+        </div>
+    </div>
+
+    <!-- ADMINISTRACIÓN CON FIREBASE AUTH -->
+    <div id="adminTopBar" class="hidden bg-brandOrange text-white text-xs py-2 px-4 sticky top-[33px] z-50 flex flex-wrap items-center justify-between gap-2 font-bold shadow-lg">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>MODO ADMINISTRADOR • FIREBASE ACTIVO</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openRateModal()" class="bg-black/80 hover:bg-black text-white px-3 py-1 rounded-full text-xs cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-dollar-sign text-brandOrange"></i> <span id="adminRateLabel">Tasa: Bs 11.80</span>
+            </button>
+            <button onclick="openHeroVideoModal()" class="bg-black/80 hover:bg-black text-white px-3 py-1 rounded-full text-xs cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-film text-brandOrange"></i> Video Portada
+            </button>
+            <button onclick="openAddProductModal()" class="bg-black hover:bg-neutral-900 text-white px-3 py-1 rounded-full text-xs cursor-pointer">
+                + Añadir Producto
+            </button>
+            <button onclick="adminLogout()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-full text-xs cursor-pointer">
+                Cerrar sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN ADMINISTRADOR (FIREBASE AUTH) -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-surface border border-borderSubtle rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-borderSubtle pb-3 mb-4">
+                <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-brandOrange"></i> Acceso Administrador
+                </h3>
+                <button onclick="closeAdminLoginModal()" aria-label="Cerrar" class="text-neutral-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-3 text-xs">
+                <div>
+                    <label for="adminEmailInput" class="block text-neutral-400 mb-1">Correo electrónico</label>
+                    <input type="email" id="adminEmailInput" required placeholder="admin@digiya.com" class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white">
+                </div>
+                <div>
+                    <label for="adminPasswordInput" class="block text-neutral-400 mb-1">Contraseña</label>
+                    <input type="password" id="adminPasswordInput" required placeholder="••••••••" class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white">
+                </div>
+                <p id="adminLoginError" class="hidden text-[11px] text-red-400 font-semibold"></p>
+                <button type="submit" id="adminLoginSubmitBtn" class="w-full bg-brandOrange hover:bg-brandOrangeHover text-white font-bold py-2.5 px-4 rounded-full cursor-pointer">
+                    Iniciar sesión
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR TASA DEL DÍA -->
+    <div id="rateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-surface border border-borderSubtle rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-borderSubtle pb-3 mb-4">
+                <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-coins text-brandOrange"></i> Actualizar Tasa del Día
+                </h3>
+                <button onclick="closeRateModal()" aria-label="Cerrar" class="text-neutral-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveExchangeRate(event)" class="space-y-3 text-xs">
+                <div>
+                    <label for="rateInput" class="block text-neutral-400 mb-1">Valor de 1 USD en Bolivianos (Bs)</label>
+                    <input type="number" id="rateInput" step="0.01" min="1" required placeholder="Ej: 11.80" class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white font-bold text-sm">
+                    <p class="text-[11px] text-neutral-500 mt-1.5">Todos los precios de la tienda y del carrito se recalcularán automáticamente.</p>
+                </div>
+                <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrangeHover text-white font-bold py-2.5 px-4 rounded-full cursor-pointer">
+                    Guardar Tasa
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIGURAR VIDEO DE PORTADA -->
+    <div id="heroVideoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-surface border border-borderSubtle rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-borderSubtle pb-3 mb-4">
+                <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-video text-brandOrange"></i> Video de Bienvenida (Portada)
+                </h3>
+                <button onclick="closeHeroVideoModal()" aria-label="Cerrar" class="text-neutral-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveHeroVideoConfig(event)" class="space-y-3 text-xs">
+                <div>
+                    <label for="heroVideoUrlInput" class="block text-neutral-400 mb-1">Ruta local o URL directa del video (.mp4 / .webm)</label>
+                    <input type="text" id="heroVideoUrlInput" placeholder="video/hero-pc.mp4 o https://..." class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white">
+                    <p class="text-[11px] text-neutral-500 mt-1.5 leading-relaxed">
+                        Si usas un archivo local, guárdalo en la carpeta <code class="text-neutral-300">video/hero-pc.mp4</code> junto a tu <code class="text-neutral-300">index.html</code>. Recomendado: 8–15 seg en silencio.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="resetHeroVideoDefault()" class="bg-base hover:bg-neutral-800 border border-borderSubtle text-neutral-300 font-bold py-2.5 px-4 rounded-full cursor-pointer">
+                        Restaurar default
+                    </button>
+                    <button type="submit" class="flex-grow bg-brandOrange hover:bg-brandOrangeHover text-white font-bold py-2.5 px-4 rounded-full cursor-pointer">
+                        Aplicar Video
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL AÑADIR / EDITAR PRODUCTO (1 A 4 IMÁGENES + OFERTA) -->
+    <div id="addProductModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-surface border border-borderSubtle rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto scroll-clean">
+            <div class="flex items-center justify-between border-b border-borderSubtle pb-3 mb-4">
+                <h3 id="modalProductTitle" class="text-base font-extrabold text-white">Añadir Nuevo Producto</h3>
+                <button onclick="closeAddProductModal()" aria-label="Cerrar" class="text-neutral-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleSaveProduct(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="editProdId" value="">
+                <div>
+                    <label for="newProdName" class="block text-neutral-400 mb-1">Nombre del Producto</label>
+                    <input type="text" id="newProdName" required maxlength="100" placeholder="Ej: RTX 4070 Super ASUS Dual" class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label for="newProdCat" class="block text-neutral-400 mb-1">Categoría</label>
+                        <select id="newProdCat" class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white">
+                            <option value="graficas">Gráficas</option>
+                            <option value="procesadores">Procesadores</option>
+                            <option value="placas">Placas Madre</option>
+                            <option value="ram">RAM</option>
+                            <option value="almacenamiento">SSD</option>
+                            <option value="laptops">Laptops</option>
+                            <option value="perifericos">Periféricos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="newProdSubCat" class="block text-neutral-400 mb-1">Subcategoría (periféricos)</label>
+                        <select id="newProdSubCat" class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white">
+                            <option value="ninguno">Ninguno</option>
+                            <option value="teclados">Teclados</option>
+                            <option value="mouses">Mouses</option>
+                            <option value="audifonos">Audífonos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label for="newProdPrice" class="block text-neutral-400 mb-1">Precio Actual (Bs)</label>
+                        <input type="number" id="newProdPrice" min="0" step="0.01" required placeholder="Ej: 4500" class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white">
+                    </div>
+                    <div>
+                        <label for="newProdOldPrice" class="block text-neutral-400 mb-1">Precio Antes (opcional)</label>
+                        <input type="number" id="newProdOldPrice" min="0" step="0.01" placeholder="Para badge Oferta" class="w-full bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2.5 text-white">
+                    </div>
+                </div>
+
+                <!-- GESTOR DE IMÁGENES DINÁMICO (1 A 4 FOTOS) -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-neutral-400">Imágenes del Producto <span id="imgCounterLabel" class="text-brandOrange font-bold">(0/4)</span></label>
+                        <button type="button" id="clearAllImgsBtn" onclick="clearAllProductImages()" class="hidden text-[11px] text-red-400 hover:text-red-300 font-semibold cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i> Vaciar todas
+                        </button>
+                    </div>
+
+                    <div id="imgPreviewGrid" class="hidden grid-cols-2 gap-2 mb-2"></div>
+
+                    <label for="newProdFile" id="dropzoneBox"
+                           ondragover="handleDragOver(event)"
+                           ondragleave="handleDragLeave(event)"
+                           ondrop="handleDropImage(event)"
+                           class="w-full py-5 px-4 bg-base border-2 border-dashed border-borderSubtle hover:border-brandOrange rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-colors group">
+                        <div class="w-9 h-9 rounded-full bg-surface border border-borderSubtle group-hover:border-brandOrange flex items-center justify-center text-brandOrange mb-1.5 transition-colors">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <span id="dropzoneTitle" class="text-white font-bold text-xs text-center">Haz clic o arrastra de 1 a 4 imágenes</span>
+                        <span class="text-[10px] text-neutral-500 mt-0.5">Puedes seleccionar varias fotos a la vez (PNG, JPG, WEBP)</span>
+                    </label>
+                    <input type="file" id="newProdFile" accept="image/*" multiple class="hidden" onchange="convertImageFiles(this)">
+
+                    <div id="urlInputWrapper" class="flex items-center gap-1.5 mt-2">
+                        <input type="url" id="newProdImg" onkeydown="if(event.key==='Enter'){event.preventDefault();addUrlImage();}" placeholder="O pega una URL (https://...)" class="min-w-0 flex-grow bg-base border border-borderSubtle focus:border-brandOrange focus:outline-none rounded-xl p-2 text-white text-[11px]">
+                        <button type="button" onclick="addUrlImage()" class="bg-surface hover:bg-brandOrange border border-borderSubtle hover:border-brandOrange text-white font-bold px-3 py-2 rounded-xl text-[11px] whitespace-nowrap cursor-pointer transition-colors">
+                            + URL
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="saveProdBtn" class="w-full bg-brandOrange hover:bg-brandOrangeHover text-white font-bold py-3 rounded-full cursor-pointer mt-2 transition-colors btn-shimmer">
+                    Guardar Producto
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HEADER PRINCIPAL + MEGA-MENÚ VISUAL -->
+    <header id="mainHeader" class="bg-base/95 backdrop-blur-md border-b border-borderSubtle sticky top-[33px] z-40">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+            
+            <!-- Logo Oficial DIGIYA! Vectorial con Neón Continuo -->
+            <a href="?" onclick="goHome(event)" class="flex items-center gap-3 group shrink-0" aria-label="DIGIYA! Tech Store Inicio">
+                <svg class="w-10 h-10 digiya-logo-neon shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 22V17C22 11.4772 26.4772 7 32 7C37.5228 7 42 11.4772 42 17V22" stroke="#F97316" stroke-width="5.2" stroke-linecap="round"/>
+                    <path d="M12.5 22H51.5L56 50.5C56.45 53.35 54.25 56 51.36 56H12.64C9.75 56 7.55 53.35 8 50.5L12.5 22Z" stroke="#F97316" stroke-width="5.2" stroke-linejoin="round"/>
+                    <text x="32" y="45" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="18.5" fill="#FFFFFF" letter-spacing="-0.5">Bs.</text>
+                </svg>
+                <div class="flex flex-col justify-center">
+                    <div class="flex items-center leading-none">
+                        <span class="text-xl md:text-2xl font-extrabold tracking-tight text-white">DIGIYA</span>
+                        <svg class="w-3 h-6 ml-0.5 digiya-logo-neon" viewBox="0 0 14 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="2" width="6" height="16" rx="2.5" fill="#F97316"/>
+                            <circle class="digiya-bang-dot" cx="7" cy="24" r="3.2" fill="#F97316"/>
+                        </svg>
+                    </div>
+                    <span class="text-[9px] font-bold tracking-[0.24em] text-neutral-400 uppercase mt-1">
+                        TECH STORE
+                    </span>
+                </div>
+            </a>
+
+            <!-- Buscador Central Tipo Píldora (Desktop) -->
+            <div class="relative hidden md:block flex-grow max-w-md mx-2">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500 text-xs"></i>
+                <input type="text" id="searchInput" placeholder="Buscar en nuestra tienda (RTX 4060, Ryzen, Wooting...)" 
+                       class="w-full bg-surface text-xs text-white placeholder-neutral-500 border border-borderSubtle rounded-full py-2.5 pl-10 pr-4 focus:outline-none focus:border-brandOrange transition-colors">
+            </div>
+
+            <!-- Acciones Derecha: Switch Moneda + Carrito -->
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <div class="bg-surface border border-borderSubtle p-1 rounded-full flex items-center text-[11px] sm:text-xs font-bold">
+                    <button onclick="setCurrency('USD')" id="btnUsd" class="px-2.5 sm:px-3 py-1 rounded-full transition-all cursor-pointer text-neutral-400 hover:text-white">
+                        USD ($)
+                    </button>
+                    <button onclick="setCurrency('BOB')" id="btnBob" class="px-2.5 sm:px-3 py-1 rounded-full transition-all cursor-pointer bg-brandOrange text-white shadow-sm">
+                        Bs (BOB)
+                    </button>
+                </div>
+
+                <button onclick="toggleCartDrawer()" aria-label="Abrir carrito" class="relative w-10 h-10 rounded-full bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange/60 flex items-center justify-center text-white transition-colors cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping text-sm"></i>
+                    <span id="cartBadge" class="absolute -top-1 -right-1 bg-brandOrange text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Buscador Móvil -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 text-xs"></i>
+                <input type="text" id="searchInputMobile" placeholder="Buscar GPU, procesador, RAM, teclado..." 
+                       class="w-full bg-surface text-xs text-white placeholder-neutral-500 border border-borderSubtle rounded-full py-2 pl-9 pr-4 focus:outline-none focus:border-brandOrange transition-colors">
+            </div>
+        </div>
+
+        <!-- BARRA DE NAVEGACIÓN SECUNDARIA -->
+        <div class="border-t border-borderSubtle/80 bg-[#0D0D0D]">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 flex items-center gap-1 sm:gap-6 overflow-x-auto no-scrollbar text-xs font-semibold">
+                <button onclick="goHome(event)" id="nav-inicio" class="py-3 px-2.5 text-white border-b-2 border-brandOrange flex items-center gap-2 whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-house text-brandOrange text-[11px]"></i> Inicio
+                </button>
+
+                <button onclick="openStoreView({ category: 'todos' })" id="nav-tienda" class="py-3 px-2.5 text-neutral-300 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer">
+                    <i class="fa-solid fa-store text-neutral-400 text-[11px]"></i> Tienda
+                </button>
+
+                <button onclick="toggleMegaMenu()" id="nav-componentes" class="py-3 px-2.5 text-neutral-300 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer">
+                    <i class="fa-solid fa-microchip text-brandOrange text-[11px]"></i> Componentes <i id="megaChevron" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+                </button>
+
+                <button onclick="selectCategoryAndCloseMega('perifericos')" id="nav-perifericos" class="py-3 px-2.5 text-neutral-300 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer">
+                    <i class="fa-solid fa-computer-mouse text-neutral-400 text-[11px]"></i> Periféricos
+                </button>
+
+                <button onclick="selectCategoryAndCloseMega('laptops')" id="nav-laptops" class="py-3 px-2.5 text-neutral-300 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer">
+                    <i class="fa-solid fa-laptop text-neutral-400 text-[11px]"></i> Laptops
+                </button>
+
+                <button onclick="goToSection(event, 'marcas')" id="nav-marcas" class="py-3 px-2.5 text-neutral-300 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer">
+                    <i class="fa-solid fa-award text-neutral-400 text-[11px]"></i> Marcas
+                </button>
+
+                <button onclick="filterHighEndOffers()" id="nav-highend" class="py-3 px-2.5 text-neutral-300 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer">
+                    <i class="fa-solid fa-fire text-brandFire text-[11px]"></i> Gama Extrema
+                </button>
+
+                <button onclick="goToSection(event, 'contacto')" id="nav-contacto" class="py-3 px-2.5 text-neutral-300 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ml-auto">
+                    <i class="fa-solid fa-headset text-neutral-400 text-[11px]"></i> Contacto
+                </button>
+            </div>
+        </div>
+
+        <!-- PANEL DESPLEGABLE DEL MEGA-MENÚ -->
+        <div id="megaMenuPanel" class="hidden bg-base/98 border-b border-brandOrange/40 shadow-2xl view-enter">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 py-6">
+                <div class="bg-surface border border-brandOrange/35 rounded-2xl p-4 sm:p-6 fire-glow grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    
+                    <div class="lg:col-span-4 rounded-xl bg-gradient-to-br from-[#231008] via-[#160C0A] to-[#0D0D0D] border border-brandOrange/30 p-5 flex flex-col justify-between relative overflow-hidden">
+                        <div class="relative z-10">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-brandOrange bg-black/50 border border-brandOrange/30 px-2.5 py-1 rounded-full">
+                                <i class="fa-solid fa-bolt"></i> Hardware Oficial
+                            </span>
+                            <h3 class="text-2xl font-extrabold text-brandOrange tracking-tight mt-3 leading-none">
+                                COMPONENTES
+                            </h3>
+                            <p class="text-xs text-neutral-300 mt-1.5 font-medium">
+                                — Potencia tu setup con piezas reales
+                            </p>
+                        </div>
+
+                        <div class="my-5 flex items-center justify-center">
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-brandFire/25 to-brandOrange/25 border border-brandOrange/50 flex items-center justify-center shadow-[0_0_35px_rgba(249,115,22,0.35)]">
+                                <i class="fa-solid fa-microchip text-4xl text-brandOrange"></i>
+                            </div>
+                        </div>
+
+                        <button onclick="selectCategoryAndCloseMega('todos')" class="relative z-10 w-full bg-base/90 hover:bg-brandOrange text-white border border-brandOrange/40 font-bold py-2.5 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            Ver todo el catálogo <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button onclick="selectCategoryAndCloseMega('procesadores')" class="bg-base hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange rounded-xl p-3.5 text-center transition-all group cursor-pointer flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-b from-brandOrange/20 to-brandFire/10 border border-brandOrange/30 group-hover:border-brandOrange flex items-center justify-center text-brandOrange mb-2.5 shadow-[0_0_15px_rgba(249,115,22,0.18)]">
+                                <i class="fa-solid fa-microchip text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white group-hover:text-brandOrange transition-colors">Procesadores</span>
+                            <span class="text-[10px] text-neutral-500 mt-0.5">Ryzen & Intel Core</span>
+                        </button>
+
+                        <button onclick="selectCategoryAndCloseMega('placas')" class="bg-base hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange rounded-xl p-3.5 text-center transition-all group cursor-pointer flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-b from-brandOrange/20 to-brandFire/10 border border-brandOrange/30 group-hover:border-brandOrange flex items-center justify-center text-brandOrange mb-2.5 shadow-[0_0_15px_rgba(249,115,22,0.18)]">
+                                <i class="fa-solid fa-server text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white group-hover:text-brandOrange transition-colors">Placa Madre</span>
+                            <span class="text-[10px] text-neutral-500 mt-0.5">AM5 X870E / B850</span>
+                        </button>
+
+                        <button onclick="selectCategoryAndCloseMega('graficas')" class="bg-base hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange rounded-xl p-3.5 text-center transition-all group cursor-pointer flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-b from-brandOrange/20 to-brandFire/10 border border-brandOrange/30 group-hover:border-brandOrange flex items-center justify-center text-brandOrange mb-2.5 shadow-[0_0_15px_rgba(249,115,22,0.18)]">
+                                <i class="fa-solid fa-display text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white group-hover:text-brandOrange transition-colors">Tarjeta Gráfica</span>
+                            <span class="text-[10px] text-neutral-500 mt-0.5">Serie RTX 30 / 40 / 50</span>
+                        </button>
+
+                        <button onclick="selectCategoryAndCloseMega('ram')" class="bg-base hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange rounded-xl p-3.5 text-center transition-all group cursor-pointer flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-b from-brandOrange/20 to-brandFire/10 border border-brandOrange/30 group-hover:border-brandOrange flex items-center justify-center text-brandOrange mb-2.5 shadow-[0_0_15px_rgba(249,115,22,0.18)]">
+                                <i class="fa-solid fa-memory text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white group-hover:text-brandOrange transition-colors">Memoria RAM</span>
+                            <span class="text-[10px] text-neutral-500 mt-0.5">DDR5 RGB & Fury</span>
+                        </button>
+
+                        <button onclick="selectCategoryAndCloseMega('almacenamiento')" class="bg-base hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange rounded-xl p-3.5 text-center transition-all group cursor-pointer flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-b from-brandOrange/20 to-brandFire/10 border border-brandOrange/30 group-hover:border-brandOrange flex items-center justify-center text-brandOrange mb-2.5 shadow-[0_0_15px_rgba(249,115,22,0.18)]">
+                                <i class="fa-solid fa-hard-drive text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white group-hover:text-brandOrange transition-colors">Almacenamiento</span>
+                            <span class="text-[10px] text-neutral-500 mt-0.5">SSD NVMe Gen4 / Gen5</span>
+                        </button>
+
+                        <button onclick="selectCategoryAndCloseMega('laptops')" class="bg-base hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange rounded-xl p-3.5 text-center transition-all group cursor-pointer flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-b from-brandOrange/20 to-brandFire/10 border border-brandOrange/30 group-hover:border-brandOrange flex items-center justify-center text-brandOrange mb-2.5 shadow-[0_0_15px_rgba(249,115,22,0.18)]">
+                                <i class="fa-solid fa-laptop text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white group-hover:text-brandOrange transition-colors">Laptops Gamer</span>
+                            <span class="text-[10px] text-neutral-500 mt-0.5">ROG SCAR / Zephyrus / TUF</span>
+                        </button>
+
+                        <button onclick="selectCategoryAndCloseMega('perifericos')" class="bg-base hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange rounded-xl p-3.5 text-center transition-all group cursor-pointer flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-b from-brandOrange/20 to-brandFire/10 border border-brandOrange/30 group-hover:border-brandOrange flex items-center justify-center text-brandOrange mb-2.5 shadow-[0_0_15px_rgba(249,115,22,0.18)]">
+                                <i class="fa-solid fa-keyboard text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white group-hover:text-brandOrange transition-colors">Periféricos Pro</span>
+                            <span class="text-[10px] text-neutral-500 mt-0.5">Wooting, Logitech, Razer</span>
+                        </button>
+
+                        <button onclick="contactGeneralAdvisor(); toggleMegaMenu();" class="bg-gradient-to-br from-[#1F120B] to-base hover:border-brandOrange border border-brandOrange/35 rounded-xl p-3.5 text-center transition-all group cursor-pointer flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-xl bg-brandOrange text-white flex items-center justify-center mb-2.5 shadow-lg">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <span class="text-xs font-bold text-brandOrange">Cotizar Armado</span>
+                            <span class="text-[10px] text-neutral-400 mt-0.5">Asesoría directa</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         VISTA 1: PORTADA DE BIENVENIDA (VIDEO FULL-SCREEN + MARCAS + DESTACADOS)
+         ===================================================================== -->
+    <div id="homeView" class="flex-grow flex flex-col view-enter">
+
+        <!-- HERO CINEMÁTICO A PANTALLA COMPLETA -->
+        <section id="inicio" class="relative w-full min-h-[calc(100vh-115px)] flex items-center overflow-hidden bg-base border-b border-borderSubtle">
+            <video id="heroBgVideo" autoplay loop muted playsinline poster="img/hero-poster.webp"
+                   class="absolute inset-0 w-full h-full object-cover opacity-60 scale-[1.01]">
+                <source id="heroVideoSource" src="video/hero-pc.mp4" type="video/mp4">
+            </video>
+
+            <!-- Degradado oscuro estilo Cyrex para legibilidad total -->
+            <div class="absolute inset-0 bg-gradient-to-r from-base via-base/80 to-base/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-base via-transparent to-base/40"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-14 w-full">
+                <div class="max-w-2xl">
+                    <span class="hero-stagger-1 inline-flex items-center gap-2 bg-black/75 border border-brandOrange/40 text-brandOrange text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-brandOrange animate-pulse"></span> Stock Actualizado • Bolivia
+                    </span>
+
+                    <h1 class="hero-stagger-2 text-4xl sm:text-6xl font-extrabold text-white tracking-tight mt-5 leading-[1.04]">
+                        TU PRÓXIMA PC <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandOrange to-brandFire">EMPIEZA AQUÍ.</span>
+                    </h1>
+
+                    <p class="hero-stagger-3 text-xs sm:text-base text-neutral-300 mt-4 leading-relaxed max-w-lg">
+                        Componentes originales, tarjetas gráficas de última generación y periféricos competitivos con envío seguro a los 9 departamentos.
+                    </p>
+
+                    <div class="hero-stagger-4 flex flex-wrap items-center gap-3 mt-8">
+                        <button onclick="contactGeneralAdvisor()" class="btn-shimmer bg-brandOrange hover:bg-brandOrangeHover text-white font-extrabold px-7 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-lg flex items-center gap-2 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Arma tu PC
+                        </button>
+                        <button onclick="openStoreView({ category: 'todos' })" class="bg-white/10 hover:bg-white hover:text-black text-white backdrop-blur-md border border-white/25 font-bold px-7 py-3.5 rounded-full text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer">
+                            Ver tienda <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="hero-stagger-4 mt-5">
+                        <button onclick="filterHighEndOffers()" class="text-xs font-semibold text-neutral-300 hover:text-brandOrange underline underline-offset-4 transition-colors cursor-pointer">
+                            Ver lanzamientos de gama extrema →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicador inferior Desliza para ver más -->
+            <button onclick="goToSection(event, 'destacados')" class="scroll-hint-float absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-[11px] font-semibold text-neutral-300 hover:text-brandOrange cursor-pointer">
+                <span>Desliza para ver más</span>
+                <i class="fa-solid fa-chevron-down text-brandOrange text-xs"></i>
+            </button>
+        </section>
+
+        <!-- FILA DE 5 PRODUCTOS DESTACADOS EN INICIO (ESTILO CYREX) -->
+        <section id="destacados" class="max-w-7xl mx-auto px-4 md:px-8 pt-12 w-full">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-brandOrange">Selección DIGIYA!</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">Productos destacados</h2>
+                </div>
+                <button onclick="openStoreView({ category: 'todos' })" class="bg-surface hover:bg-brandOrange text-white border border-borderSubtle hover:border-brandOrange text-xs font-bold px-4 py-2 rounded-full transition-colors flex items-center gap-2 cursor-pointer">
+                    Ver todo el catálogo (<span id="totalCatalogCount">30</span>) <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <div id="featuredGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- 5 productos destacados renderizados por JS -->
+            </div>
+        </section>
+
+        <!-- BENTO GRID: MARCAS -->
+        <section id="marcas" class="max-w-7xl mx-auto px-4 md:px-8 pt-14 w-full">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">Marcas que encuentras en DIGIYA<span class="text-brandOrange">!</span></h2>
+                    <p class="text-xs text-neutral-400 mt-0.5">Haz clic en cualquier marca para abrir su catálogo dedicado</p>
+                </div>
+                <button onclick="openStoreView({ category: 'todos' })" class="text-xs font-bold text-brandOrange hover:underline cursor-pointer">
+                    Ver todas
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-12 gap-3.5">
+                <button onclick="filterByBrand('ASUS')" class="col-span-2 md:col-span-4 md:row-span-2 min-h-[170px] md:min-h-[240px] rounded-2xl bg-gradient-to-br from-[#23110C] via-[#141414] to-base border border-borderSubtle hover:border-brandOrange p-5 relative overflow-hidden text-left flex flex-col justify-between group cursor-pointer card-hover-glow">
+                    <img src="img/marcas/asus.webp" alt="ASUS" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-brandOrange bg-black/70 px-2.5 py-1 rounded-full border border-brandOrange/30">ROG • TUF • Dual</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-neutral-400 group-hover:text-brandOrange"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <span class="inline-block bg-black/80 border border-borderSubtle text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full tracking-wider">
+                            ASUS
+                        </span>
+                    </div>
+                </button>
+
+                <button onclick="filterByBrand('MSI')" class="col-span-1 md:col-span-5 min-h-[115px] rounded-2xl bg-gradient-to-r from-[#240E0E] via-[#141414] to-base border border-borderSubtle hover:border-brandOrange p-4 relative overflow-hidden text-left flex flex-col justify-between group cursor-pointer card-hover-glow">
+                    <img src="img/marcas/msi.webp" alt="MSI" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500">
+                    <div class="relative z-10 flex justify-end">
+                        <span class="text-[10px] text-neutral-400 font-semibold">MAG • Shadow</span>
+                    </div>
+                    <div class="relative z-10">
+                        <span class="inline-block bg-black/80 border border-borderSubtle text-white text-xs font-extrabold px-3.5 py-1 rounded-full tracking-wider">
+                            MSI
+                        </span>
+                    </div>
+                </button>
+
+                <button onclick="filterByBrand('Gigabyte')" class="col-span-1 md:col-span-3 md:row-span-2 min-h-[115px] md:min-h-[240px] rounded-2xl bg-gradient-to-b from-[#231409] via-[#141414] to-base border border-borderSubtle hover:border-brandOrange p-4 relative overflow-hidden text-left flex flex-col justify-between group cursor-pointer card-hover-glow">
+                    <img src="img/marcas/gigabyte.webp" alt="Gigabyte" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500">
+                    <div class="relative z-10 flex justify-end">
+                        <span class="text-[10px] text-brandOrange font-bold">Gaming OC</span>
+                    </div>
+                    <div class="relative z-10">
+                        <span class="inline-block bg-black/80 border border-borderSubtle text-white text-xs font-extrabold px-3.5 py-1 rounded-full tracking-wider">
+                            GIGABYTE
+                        </span>
+                    </div>
+                </button>
+
+                <button onclick="filterByBrand('Ryzen')" class="col-span-1 md:col-span-2 min-h-[110px] rounded-2xl bg-gradient-to-br from-[#261108] to-base border border-borderSubtle hover:border-brandOrange p-4 relative overflow-hidden text-left flex flex-col justify-between group cursor-pointer card-hover-glow">
+                    <img src="img/marcas/amd.webp" alt="AMD" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500">
+                    <span class="relative z-10 text-[10px] text-neutral-400 font-bold">X3D Series</span>
+                    <span class="relative z-10 inline-block w-fit bg-black/80 border border-borderSubtle text-white text-[11px] font-extrabold px-3 py-1 rounded-full">
+                        AMD
+                    </span>
+                </button>
+
+                <button onclick="filterByBrand('Samsung')" class="col-span-1 md:col-span-3 min-h-[110px] rounded-2xl bg-gradient-to-br from-[#1A1410] to-base border border-borderSubtle hover:border-brandOrange p-4 relative overflow-hidden text-left flex flex-col justify-between group cursor-pointer card-hover-glow">
+                    <img src="img/marcas/samsung.webp" alt="Samsung" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500">
+                    <span class="relative z-10 text-[10px] text-neutral-400 font-bold">9100 & 990 PRO</span>
+                    <span class="relative z-10 inline-block w-fit bg-black/80 border border-borderSubtle text-white text-[11px] font-extrabold px-3 py-1 rounded-full">
+                        SAMSUNG
+                    </span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-3 pb-1">
+                <span class="text-[11px] text-neutral-500 font-semibold shrink-0 mr-1">Más marcas:</span>
+                <button onclick="filterByBrand('Intel')" class="bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange text-xs font-bold text-neutral-300 hover:text-white px-3.5 py-1.5 rounded-full shrink-0 transition-colors cursor-pointer">Intel</button>
+                <button onclick="filterByBrand('Corsair')" class="bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange text-xs font-bold text-neutral-300 hover:text-white px-3.5 py-1.5 rounded-full shrink-0 transition-colors cursor-pointer">Corsair</button>
+                <button onclick="filterByBrand('Wooting')" class="bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange text-xs font-bold text-neutral-300 hover:text-white px-3.5 py-1.5 rounded-full shrink-0 transition-colors cursor-pointer">Wooting</button>
+                <button onclick="filterByBrand('Logitech')" class="bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange text-xs font-bold text-neutral-300 hover:text-white px-3.5 py-1.5 rounded-full shrink-0 transition-colors cursor-pointer">Logitech G</button>
+                <button onclick="filterByBrand('Razer')" class="bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange text-xs font-bold text-neutral-300 hover:text-white px-3.5 py-1.5 rounded-full shrink-0 transition-colors cursor-pointer">Razer</button>
+                <button onclick="filterByBrand('Kingston')" class="bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange text-xs font-bold text-neutral-300 hover:text-white px-3.5 py-1.5 rounded-full shrink-0 transition-colors cursor-pointer">Kingston Fury</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto" class="max-w-7xl mx-auto px-4 md:px-8 pt-14 pb-16 w-full">
+            <div class="bg-surface border border-borderSubtle rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brandOrange">Atención Personalizada</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">¿Buscas una proforma completa o un componente a pedido?</h2>
+                    <p class="text-xs sm:text-sm text-neutral-400 mt-3 leading-relaxed">
+                        Escríbenos directo por WhatsApp. Te asesoramos en compatibilidad entre procesador, placa madre, fuente y gabinete, con envíos asegurados a todo Bolivia.
+                    </p>
+                    <div class="flex flex-wrap gap-3 mt-6">
+                        <button onclick="contactGeneralAdvisor()" class="btn-shimmer bg-brandOrange hover:bg-brandOrangeHover text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Escribir a un asesor
+                        </button>
+                        <button onclick="toggleCartDrawer()" class="bg-base hover:bg-surfaceHover text-white border border-borderSubtle font-bold px-6 py-3 rounded-full text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-cart-shopping text-brandOrange"></i> Ver mi carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 text-xs">
+                    <div class="bg-base border border-borderSubtle rounded-2xl p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-brandOrange/15 border border-brandOrange/30 flex items-center justify-center text-brandOrange shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">Cobertura Nacional</p>
+                            <p class="text-neutral-400 mt-0.5">Entregas en Potosí y envíos diarios a La Paz, Cochabamba, Santa Cruz y todo el país.</p>
+                        </div>
+                    </div>
+                    <div class="bg-base border border-borderSubtle rounded-2xl p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-brandOrange/15 border border-brandOrange/30 flex items-center justify-center text-brandOrange shrink-0">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">Horario de Atención</p>
+                            <p class="text-neutral-400 mt-0.5">Lunes a Sábado de 09:00 a 20:00 hrs • Respuesta inmediata por WhatsApp.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =====================================================================
+         VISTA 2: TIENDA DEDICADA POR CATEGORÍA (5 POR FILA + OLA AL BAJAR)
+         ===================================================================== -->
+    <div id="storeView" class="hidden flex-grow flex flex-col view-enter">
+        <section class="max-w-7xl mx-auto px-4 md:px-8 pt-7 pb-16 w-full flex-grow">
+            
+            <!-- Breadcrumb + Volver al Inicio -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-borderSubtle">
+                <div class="flex items-center gap-2 text-xs text-neutral-400">
+                    <button onclick="goHome(event)" class="hover:text-white cursor-pointer flex items-center gap-1.5">
+                        <i class="fa-solid fa-house text-brandOrange text-[11px]"></i> Inicio
+                    </button>
+                    <span>/</span>
+                    <span class="text-white font-semibold">Tienda</span>
+                    <span>/</span>
+                    <span id="storeBreadcrumbCat" class="text-brandOrange font-bold">Todo el Catálogo</span>
+                </div>
+                <button onclick="goHome(event)" class="text-xs font-bold text-neutral-300 hover:text-brandOrange transition-colors cursor-pointer">
+                    ← Volver a portada
+                </button>
+            </div>
+
+            <!-- Cabecera de Sección + Ordenamiento -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span id="storeEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-brandOrange">Catálogo Oficial DIGIYA!</span>
+                    <h1 id="catalogHeading" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-0.5">Catálogo Disponible (30)</h1>
+                    <p id="storeSubtitle" class="text-xs text-neutral-400 mt-1">Selecciona un producto para ver especificaciones técnicas, galería y opciones de compra</p>
+                </div>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <label for="sortSelect" class="text-xs text-neutral-400 font-semibold whitespace-nowrap">Ordenar por:</label>
+                    <select id="sortSelect" onchange="applyFilters()" class="bg-surface border border-borderSubtle focus:border-brandOrange focus:outline-none text-xs font-bold text-white rounded-full px-4 py-2 cursor-pointer">
+                        <option value="featured">Destacados</option>
+                        <option value="price-asc">Precio: Menor a mayor</option>
+                        <option value="price-desc">Precio: Mayor a menor</option>
+                        <option value="name-asc">Nombre: A - Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Pills de Categorías Principales -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+                <button onclick="filterCategory('todos')" id="pill-todos" class="cat-pill px-4 py-2 rounded-full text-xs font-bold bg-brandOrange text-white shrink-0 cursor-pointer">Todos</button>
+                <button onclick="filterCategory('graficas')" id="pill-graficas" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">Gráficas</button>
+                <button onclick="filterCategory('procesadores')" id="pill-procesadores" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">Procesadores</button>
+                <button onclick="filterCategory('placas')" id="pill-placas" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">Placas</button>
+                <button onclick="filterCategory('ram')" id="pill-ram" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">RAM</button>
+                <button onclick="filterCategory('almacenamiento')" id="pill-almacenamiento" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">SSD</button>
+                <button onclick="filterCategory('laptops')" id="pill-laptops" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">Laptops</button>
+                <button onclick="filterCategory('perifericos')" id="pill-perifericos" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">Periféricos</button>
+            </div>
+
+            <!-- Subfiltros de Periféricos -->
+            <div id="subCategoryFilters" class="hidden items-center gap-2 mb-5 overflow-x-auto no-scrollbar pb-1">
+                <span class="text-xs text-neutral-400 font-semibold shrink-0">Tipo de periférico:</span>
+                <button onclick="filterSubCategory('todos')" id="sub-todos" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brandOrange text-white shrink-0 cursor-pointer">Todos</button>
+                <button onclick="filterSubCategory('teclados')" id="sub-teclados" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">Teclados</button>
+                <button onclick="filterSubCategory('mouses')" id="sub-mouses" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">Mouses</button>
+                <button onclick="filterSubCategory('audifonos')" id="sub-audifonos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer">Audífonos</button>
+            </div>
+
+            <!-- Chip de Filtro Activo (Marca o Gama Extrema) -->
+            <div id="activeFilterChipBar" class="hidden items-center gap-2 mb-5">
+                <span id="activeFilterChipText" class="inline-flex items-center gap-2 bg-brandOrange/15 border border-brandOrange/40 text-brandOrange text-xs font-bold px-3.5 py-1.5 rounded-full"></span>
+                <button onclick="resetCatalog()" class="text-xs text-neutral-400 hover:text-white underline cursor-pointer">Quitar filtro</button>
+            </div>
+
+            <!-- GRILLA DE 5 PRODUCTOS POR FILA -->
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Renderizado por JS -->
+            </div>
+
+            <div id="emptyState" class="hidden text-center py-16 bg-surface border border-borderSubtle rounded-2xl">
+                <i class="fa-solid fa-magnifying-glass text-3xl text-neutral-600"></i>
+                <h3 class="text-base font-bold text-white mt-3">No encontramos coincidencias</h3>
+                <p class="text-xs text-neutral-400 mt-1">Prueba buscando otro modelo o restablece los filtros.</p>
+                <button onclick="resetCatalog()" class="mt-4 bg-brandOrange text-white text-xs font-bold px-5 py-2.5 rounded-full cursor-pointer">
+                    Mostrar todo el catálogo
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- =====================================================================
+         VISTA 3: FICHA DETALLADA DEL PRODUCTO
+         ===================================================================== -->
+    <div id="productDetailView" class="hidden flex-grow max-w-7xl mx-auto px-4 md:px-8 pt-6 pb-16 w-full view-enter">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-borderSubtle">
+            <button onclick="closeProductDetail()" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-surface hover:bg-surfaceHover border border-borderSubtle px-4 py-2 rounded-full transition-colors cursor-pointer">
+                <i class="fa-solid fa-arrow-left text-brandOrange"></i> Volver a la tienda
+            </button>
+            <div class="flex items-center gap-2 text-xs text-neutral-400">
+                <span onclick="openStoreView({ category: 'todos' })" class="hover:text-white cursor-pointer">Tienda</span>
+                <span>/</span>
+                <span id="detailBreadcrumbCat" class="text-brandOrange font-semibold">Categoría</span>
+                <span>/</span>
+                <span id="detailBreadcrumbName" class="text-neutral-300 truncate max-w-[160px] sm:max-w-xs">Producto</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 space-y-5">
+                <div class="bg-surface border border-borderSubtle rounded-3xl p-4 sm:p-6">
+                    <div class="aspect-square bg-base border border-borderSubtle rounded-2xl overflow-hidden flex items-center justify-center relative" id="detailMainImgBox"></div>
+                    <div id="detailThumbsGrid" class="grid grid-cols-2 gap-3 mt-4"></div>
+                </div>
+
+                <div class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-brandOrange"></i> Especificaciones Técnicas
+                    </h3>
+                    <div id="detailSpecs" class="bg-base border border-borderSubtle rounded-xl divide-y divide-borderSubtle text-xs"></div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-6">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="detailCategory" class="text-xs font-bold uppercase tracking-wider text-brandOrange">Categoría</span>
+                        <span class="text-neutral-600">•</span>
+                        <span id="detailCondition" class="bg-surface border border-borderSubtle text-neutral-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">En Stock</span>
+                        <span id="detailOfferBadge" class="hidden bg-brandOrange/20 border border-brandOrange text-brandOrange text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">Oferta</span>
+                    </div>
+                    <h1 id="detailTitle" class="text-2xl sm:text-4xl font-extrabold text-white mt-2 uppercase tracking-tight leading-tight">NOMBRE</h1>
+                </div>
+
+                <div class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6">
+                    <div class="inline-flex bg-base border border-borderSubtle p-1 rounded-full text-xs font-bold mb-4">
+                        <button onclick="setCurrency('USD')" id="detailBtnUsd" class="px-3.5 py-1 rounded-full transition-all cursor-pointer text-neutral-400 hover:text-white">USD</button>
+                        <button onclick="setCurrency('BOB')" id="detailBtnBob" class="px-3.5 py-1 rounded-full transition-all cursor-pointer bg-brandOrange text-white">BOB</button>
+                    </div>
+                    <div id="detailOldPrice" class="hidden text-sm font-semibold text-neutral-500 line-through mb-1">Bs 0</div>
+                    <div id="detailPricePrimary" class="text-3xl sm:text-5xl font-extrabold text-brandOrange tracking-tight">Bs 0</div>
+                    <div id="detailPriceSecondary" class="text-xs sm:text-sm font-medium text-neutral-400 mt-1.5">≈ US$ 0</div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="detailAddToCartBtn" class="btn-shimmer bg-brandOrange hover:bg-brandOrangeHover text-white font-extrabold py-4 px-6 rounded-full transition-all flex items-center justify-center gap-2 text-sm shadow-lg cursor-pointer">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                    </button>
+                    <button id="detailAdvisorBtn" class="bg-surface hover:bg-surfaceHover text-white border border-borderSubtle hover:border-brandOrange font-bold py-4 px-6 rounded-full transition-all flex items-center justify-center gap-2 text-sm cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> Consultar
+                    </button>
+                </div>
+
+                <p id="detailSummary" class="text-xs sm:text-sm text-neutral-300 leading-relaxed">Descripción</p>
+
+                <div class="bg-surface border border-borderSubtle rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                            <i class="fa-brands fa-youtube text-brandFire text-base"></i> Video Review
+                        </h3>
+                    </div>
+                    <div id="detailVideoBox" class="aspect-video rounded-xl overflow-hidden bg-base border border-borderSubtle"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12 pt-10 border-t border-borderSubtle">
+            <div class="bg-surface border border-borderSubtle rounded-2xl p-6">
+                <div class="w-10 h-10 rounded-full bg-brandOrange/15 border border-brandOrange/30 flex items-center justify-center text-brandOrange mb-4"><i class="fa-solid fa-shield-halved text-sm"></i></div>
+                <h4 class="text-sm font-extrabold text-white">Garantía real</h4>
+                <p class="text-xs text-neutral-400 mt-2 leading-relaxed">Hardware 100% original con respaldo ante cualquier falla.</p>
+            </div>
+            <div class="bg-surface border border-borderSubtle rounded-2xl p-6">
+                <div class="w-10 h-10 rounded-full bg-brandOrange/15 border border-brandOrange/30 flex items-center justify-center text-brandOrange mb-4"><i class="fa-solid fa-truck-fast text-sm"></i></div>
+                <h4 class="text-sm font-extrabold text-white">Envíos nacionales</h4>
+                <p class="text-xs text-neutral-400 mt-2 leading-relaxed">Llegamos a los 9 departamentos de Bolivia.</p>
+            </div>
+            <div class="bg-surface border border-borderSubtle rounded-2xl p-6">
+                <div class="w-10 h-10 rounded-full bg-brandOrange/15 border border-brandOrange/30 flex items-center justify-center text-brandOrange mb-4"><i class="fa-solid fa-headset text-sm"></i></div>
+                <h4 class="text-sm font-extrabold text-white">Soporte técnico</h4>
+                <p class="text-xs text-neutral-400 mt-2 leading-relaxed">Asesoría personalizada por WhatsApp.</p>
+            </div>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-borderSubtle">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-extrabold text-white">Reseñas</h3>
+                <span id="detailRating" class="text-xs font-extrabold text-brandOrange bg-surface border border-borderSubtle px-3 py-1 rounded-full">4.9 ★</span>
+            </div>
+            <div id="detailReviews" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+    </div>
+
+    <!-- CARRITO LATERAL -->
+    <div id="cartOverlay" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-base border-l border-borderSubtle z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 border-b border-borderSubtle flex items-center justify-between">
+            <h3 class="text-xl font-extrabold text-white tracking-tight">Carrito <span class="text-brandOrange">.</span></h3>
+            <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center text-neutral-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cartItemsContainer" class="flex-grow overflow-y-auto scroll-clean p-6 space-y-5"></div>
+        <div class="p-6 border-t border-borderSubtle bg-base">
+            <div class="flex items-baseline justify-between mb-2">
+                <div class="flex items-baseline gap-2">
+                    <span class="text-sm font-bold text-white">Total</span>
+                    <span id="cartCountLabel" class="text-xs text-neutral-500">0 productos</span>
+                </div>
+                <div class="text-right">
+                    <div id="cartTotalPrimary" class="text-2xl font-extrabold text-brandOrange leading-none">Bs 0</div>
+                    <div id="cartTotalSecondary" class="text-[11px] text-neutral-400 mt-1">≈ US$ 0</div>
+                </div>
+            </div>
+            <p class="text-[11px] text-neutral-400 mb-4">Un asesor te confirma stock y pago por WhatsApp.</p>
+            <button onclick="checkoutWhatsApp()" id="checkoutBtn" class="btn-shimmer w-full bg-brandOrange hover:bg-brandOrangeHover disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold py-3.5 px-6 rounded-full transition-all flex items-center justify-center gap-2 text-sm shadow-lg cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Finalizar por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP (ESQUINA INFERIOR IZQUIERDA) -->
+    <button onclick="contactGeneralAdvisor()" aria-label="Consultar por WhatsApp" title="Asesoría directa por WhatsApp"
+            class="fixed bottom-4 left-4 z-30 w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105 cursor-pointer">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </button>
+
+    <!-- WIDGET TASA DEL DÍA -->
+    <div id="rateWidget" class="fixed bottom-4 right-4 z-30 bg-surface/95 backdrop-blur-md border border-borderSubtle rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-3">
+        <div onclick="if(isAdmin) openRateModal()" class="cursor-pointer">
+            <span class="block text-[9px] font-bold uppercase tracking-widest text-neutral-400">Tasa del día</span>
+            <span class="text-xs font-extrabold text-white">1 USD = <span id="rateWidgetValue" class="text-brandOrange">Bs 11.80</span></span>
+        </div>
+        <button onclick="document.getElementById('rateWidget').remove()" class="text-neutral-500 hover:text-white text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- MODAL PLANES -->
+    <div id="plansModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-surface border border-borderSubtle rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+                <h3 class="text-base font-extrabold text-white">Planes Web <span class="text-brandOrange">DIGIYA!</span></h3>
+                <button onclick="closePlansModal()" class="text-neutral-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-neutral-400 mt-3 leading-relaxed">Estás viendo la demo del <strong class="text-white">Plan Pro</strong>.</p>
+            <button onclick="contactAgency()" class="btn-shimmer mt-5 w-full bg-brandOrange hover:bg-brandOrangeHover text-white font-bold py-3 px-4 rounded-full transition-all flex items-center justify-center gap-2 text-xs cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-base"></i> Cotizar esta web
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-base border-t border-borderSubtle pt-12 pb-8 px-4 md:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-borderSubtle">
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-8 h-8 digiya-logo-neon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 22V17C22 11.4772 26.4772 7 32 7C37.5228 7 42 11.4772 42 17V22" stroke="#F97316" stroke-width="5.2" stroke-linecap="round"/>
+                        <path d="M12.5 22H51.5L56 50.5C56.45 53.35 54.25 56 51.36 56H12.64C9.75 56 7.55 53.35 8 50.5L12.5 22Z" stroke="#F97316" stroke-width="5.2" stroke-linejoin="round"/>
+                        <text x="32" y="45" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="18.5" fill="#FFFFFF">Bs.</text>
+                    </svg>
+                    <span class="text-lg font-extrabold text-white tracking-tight">DIGIYA<span class="text-brandOrange">!</span> TECH STORE</span>
+                </div>
+                <p class="text-xs text-neutral-400 max-w-sm leading-relaxed">Componentes y periféricos gamer en Bolivia.</p>
+            </div>
+            <div class="md:col-span-3 space-y-2.5 text-xs">
+                <h4 class="font-extrabold text-white uppercase tracking-wider mb-3">Tienda</h4>
+                <button onclick="filterCategory('graficas')" class="block text-neutral-400 hover:text-brandOrange cursor-pointer">Tarjetas Gráficas</button>
+                <button onclick="filterCategory('procesadores')" class="block text-neutral-400 hover:text-brandOrange cursor-pointer">Procesadores</button>
+                <button onclick="filterCategory('perifericos')" class="block text-neutral-400 hover:text-brandOrange cursor-pointer">Periféricos</button>
+            </div>
+            <div class="md:col-span-2 space-y-2.5 text-xs">
+                <h4 class="font-extrabold text-white uppercase tracking-wider mb-3">Ayuda</h4>
+                <button onclick="contactGeneralAdvisor()" class="block text-neutral-400 hover:text-brandOrange cursor-pointer">Soporte WhatsApp</button>
+            </div>
+            <div class="md:col-span-2 space-y-2.5 text-xs">
+                <h4 class="font-extrabold text-white uppercase tracking-wider mb-3">DIGIYA!</h4>
+                <a href="?" onclick="goHome(event)" class="block text-neutral-400 hover:text-brandOrange">Inicio</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500">
+            <p>© 2026 DIGIYA! Tech Store. Todos los derechos reservados.</p>
+            <button onclick="triggerAdminLogin()" class="text-neutral-600 hover:text-brandOrange transition-colors cursor-pointer" aria-label="Acceso administrador" title="Acceso administrador">
+                <i class="fa-solid fa-circle text-[7px]"></i> Admin
+            </button>
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        const WHATSAPP_ASESOR = "59174288728";
+        let TIPO_CAMBIO = Number(localStorage.getItem('digiya_rate')) || 11.80;
+        const MAX_PRODUCT_IMAGES = 4;
+        const DEFAULT_HERO_VIDEO = "video/hero-pc.mp4";
+
+        const products = [
+            { id: 1, name: "GTX 1650 Super (Usada)", brand: "NVIDIA", category: "graficas", catLabel: "Tarjetas Gráficas", condition: "Seminueva", isHighEnd: false, priceBs: 702, tags: ["4GB GDDR6", "1080p eSports"], imagenes: ["img/gtx-1650-super-1.webp", "img/gtx-1650-super-2.webp"], youtubeId: "", summary: "Ideal para gaming 1080p.", specs: { VRAM: "4GB" }, rating: "4.8 ★", reviews: [{ author: "Carlos", text: "Excelente." }] },
+            { id: 2, name: "RTX 3070 Gigabyte Gaming OC", brand: "Gigabyte", category: "graficas", catLabel: "Tarjetas Gráficas", condition: "En Stock", isHighEnd: false, priceUsd: 420, tags: ["8GB", "1440p"], imagenes: ["img/rtx-3070-gigabyte-1.webp", "img/rtx-3070-gigabyte-2.webp"], youtubeId: "", summary: "Potencia 1440p.", specs: { VRAM: "8GB" }, rating: "4.9 ★", reviews: [{ author: "Diego", text: "Muy buena." }] },
+            { id: 3, name: "RTX 3070 Zotac 8GB", brand: "Zotac", category: "graficas", catLabel: "Tarjetas Gráficas", condition: "En Stock", isHighEnd: false, priceUsd: 452, tags: ["8GB", "Compacta"], imagenes: ["img/rtx-3070-zotac-1.webp", "img/rtx-3070-zotac-2.webp"], youtubeId: "", summary: "Diseño compacto.", specs: { VRAM: "8GB" }, rating: "4.8 ★", reviews: [{ author: "Luis", text: "Compacta." }] },
+            { id: 4, name: "RTX 4060 INNO3D 8GB", brand: "INNO3D", category: "graficas", catLabel: "Tarjetas Gráficas", condition: "Nueva Sellada", isHighEnd: false, priceBs: 4982, tags: ["DLSS 3"], imagenes: ["img/rtx-4060-inno3d-1.webp", "img/rtx-4060-inno3d-2.webp"], youtubeId: "", summary: "DLSS 3.", specs: { VRAM: "8GB" }, rating: "4.9 ★", reviews: [{ author: "Mateo", text: "Eficiente." }] },
+            { id: 5, name: "RTX 4060 ASUS Dual 8GB", brand: "ASUS", category: "graficas", catLabel: "Tarjetas Gráficas", condition: "Nueva Sellada", isHighEnd: false, priceBs: 6212, oldPriceBs: 6650, tags: ["Axial-Tech"], imagenes: ["img/rtx-4060-asus-dual-1.webp", "img/rtx-4060-asus-dual-2.webp"], youtubeId: "", summary: "Silenciosa.", specs: { VRAM: "8GB" }, rating: "5.0 ★", reviews: [{ author: "Fernando", text: "Top." }] },
+            { id: 6, name: "RTX 5050 ASUS Dual 8GB", brand: "ASUS", category: "graficas", catLabel: "Tarjetas Gráficas", condition: "Nueva Generación", isHighEnd: true, priceUsd: 425, tags: ["Blackwell"], imagenes: ["img/rtx-5050-asus-1.webp", "img/rtx-5050-asus-2.webp"], youtubeId: "", summary: "Blackwell.", specs: { VRAM: "8GB" }, rating: "4.9 ★", reviews: [{ author: "Rodrigo", text: "Nueva gen." }] },
+            { id: 7, name: "RTX 5050 MSI Shadow 2X 8GB", brand: "MSI", category: "graficas", catLabel: "Tarjetas Gráficas", condition: "Nueva Generación", isHighEnd: true, priceUsd: 427, tags: ["Shadow 2X"], imagenes: ["img/rtx-5050-msi-1.webp", "img/rtx-5050-msi-2.webp"], youtubeId: "", summary: "Térmico optimizado.", specs: { VRAM: "8GB" }, rating: "4.8 ★", reviews: [{ author: "Kevin", text: "Fresco." }] },
+
+            { id: 8, name: "Ryzen 9 9950X3D", brand: "Ryzen", category: "procesadores", catLabel: "Procesadores", condition: "Gama Extrema", isHighEnd: true, priceUsd: 916, tags: ["16 Núcleos", "3D V-Cache"], imagenes: ["img/ryzen-9-9950x3d-1.webp", "img/ryzen-9-9950x3d-2.webp"], youtubeId: "", summary: "Gaming extremo.", specs: { Cores: "16/32" }, rating: "5.0 ★", reviews: [{ author: "Alejandro", text: "Bestia." }] },
+            { id: 9, name: "Ryzen 7 9800X3D", brand: "Ryzen", category: "procesadores", catLabel: "Procesadores", condition: "Rey del Gaming", isHighEnd: true, priceUsd: 601, oldPriceUsd: 645, tags: ["8 Núcleos"], imagenes: ["img/ryzen-7-9800x3d-1.webp", "img/ryzen-7-9800x3d-2.webp"], youtubeId: "", summary: "Mejor CPU gaming.", specs: { Cores: "8/16" }, rating: "5.0 ★", reviews: [{ author: "Sebastián", text: "Increíble." }] },
+            { id: 10, name: "Ryzen 5 9600X", brand: "Ryzen", category: "procesadores", catLabel: "Procesadores", condition: "Nueva Sellada", isHighEnd: false, priceUsd: 346, tags: ["6 Núcleos"], imagenes: ["img/ryzen-5-9600x-1.webp", "img/ryzen-5-9600x-2.webp"], youtubeId: "", summary: "Eficiente.", specs: { Cores: "6/12" }, rating: "4.9 ★", reviews: [{ author: "Marco", text: "Buen rendimiento." }] },
+            { id: 11, name: "Intel Core Ultra 9 285K", brand: "Intel", category: "procesadores", catLabel: "Procesadores", condition: "Gama Extrema", isHighEnd: true, priceUsd: 864, tags: ["24 Núcleos", "NPU AI"], imagenes: ["img/core-ultra-9-285k-1.webp", "img/core-ultra-9-285k-2.webp"], youtubeId: "", summary: "IA y productividad.", specs: { Cores: "24" }, rating: "4.8 ★", reviews: [{ author: "Pablo", text: "Vuela." }] },
+
+            { id: 12, name: "ASUS ROG Crosshair X870E Hero", brand: "ASUS", category: "placas", catLabel: "Placas Madre", condition: "Gama Entusiasta", isHighEnd: true, priceUsd: 1021, tags: ["WiFi 7"], imagenes: ["img/rog-crosshair-x870e-1.webp", "img/rog-crosshair-x870e-2.webp"], youtubeId: "", summary: "Insignia AM5.", specs: { Chipset: "X870E" }, rating: "5.0 ★", reviews: [{ author: "Héctor", text: "Brutal." }] },
+            { id: 13, name: "MSI MAG X870E Tomahawk WiFi", brand: "MSI", category: "placas", catLabel: "Placas Madre", condition: "Nueva Sellada", isHighEnd: false, priceBs: 5280, tags: ["WiFi 7"], imagenes: ["img/msi-x870e-tomahawk-1.webp", "img/msi-x870e-tomahawk-2.webp"], youtubeId: "", summary: "Robustez militar.", specs: { Chipset: "X870E" }, rating: "4.9 ★", reviews: [{ author: "Cristian", text: "Muy completa." }] },
+            { id: 14, name: "MSI MAG B850 Tomahawk WiFi", brand: "MSI", category: "placas", catLabel: "Placas Madre", condition: "Nueva Sellada", isHighEnd: false, priceBs: 3745, tags: ["DDR5"], imagenes: ["img/msi-b850-tomahawk-1.webp", "img/msi-b850-tomahawk-2.webp"], youtubeId: "", summary: "AM5 equilibrada.", specs: { Chipset: "B850" }, rating: "4.9 ★", reviews: [{ author: "Óscar", text: "Excelente." }] },
+
+            { id: 15, name: "Corsair Vengeance RGB DDR5 32GB 6000", brand: "Corsair", category: "ram", catLabel: "Memorias RAM", condition: "Nueva Sellada", isHighEnd: false, priceBs: 5350, tags: ["32GB", "6000 MT/s"], imagenes: ["img/corsair-vengeance-ddr5-1.webp", "img/corsair-vengeance-ddr5-2.webp"], youtubeId: "", summary: "RGB dinámico.", specs: { Capacidad: "32GB" }, rating: "4.9 ★", reviews: [{ author: "Daniel", text: "Estable." }] },
+            { id: 16, name: "G.Skill Trident Z 32GB", brand: "G.Skill", category: "ram", catLabel: "Memorias RAM", condition: "Nueva Sellada", isHighEnd: false, priceBs: 5860, tags: ["Aluminio"], imagenes: ["img/gskill-trident-z-1.webp", "img/gskill-trident-z-2.webp"], youtubeId: "", summary: "Baja latencia.", specs: { Capacidad: "32GB" }, rating: "5.0 ★", reviews: [{ author: "Gustavo", text: "Top." }] },
+            { id: 17, name: "Kingston Fury DDR5 16GB 5600", brand: "Kingston", category: "ram", catLabel: "Memorias RAM", condition: "Nueva Sellada", isHighEnd: false, priceBs: 2795, tags: ["Bajo Perfil"], imagenes: ["img/kingston-fury-ddr5-1.webp", "img/kingston-fury-ddr5-2.webp"], youtubeId: "", summary: "Perfil bajo.", specs: { Capacidad: "16GB" }, rating: "4.8 ★", reviews: [{ author: "Ramiro", text: "Cómoda." }] },
+
+            { id: 18, name: "Samsung 9100 PRO 1TB", brand: "Samsung", category: "almacenamiento", catLabel: "SSD y Almacenamiento", condition: "PCIe 5.0", isHighEnd: true, priceBs: 2630, tags: ["PCIe Gen 5.0"], imagenes: ["img/samsung-9100-pro-1tb-1.webp", "img/samsung-9100-pro-1tb-2.webp"], youtubeId: "", summary: "Velocidad extrema.", specs: { Capacidad: "1TB" }, rating: "5.0 ★", reviews: [{ author: "Nicolás", text: "Vuela." }] },
+            { id: 19, name: "Samsung 9100 PRO 2TB", brand: "Samsung", category: "almacenamiento", catLabel: "SSD y Almacenamiento", condition: "PCIe 5.0", isHighEnd: true, priceBs: 5880, tags: ["PCIe Gen 5.0"], imagenes: ["img/samsung-9100-pro-2tb-1.webp", "img/samsung-9100-pro-2tb-2.webp"], youtubeId: "", summary: "2TB ultrarrápido.", specs: { Capacidad: "2TB" }, rating: "5.0 ★", reviews: [{ author: "Esteban", text: "Mucho espacio." }] },
+            { id: 20, name: "Samsung 990 PRO 1TB", brand: "Samsung", category: "almacenamiento", catLabel: "SSD y Almacenamiento", condition: "Top Ventas", isHighEnd: false, priceBs: 2250, oldPriceBs: 2490, tags: ["7450 MB/s"], imagenes: ["img/samsung-990-pro-1tb-1.webp", "img/samsung-990-pro-1tb-2.webp"], youtubeId: "", summary: "Referente PCIe 4.0.", specs: { Capacidad: "1TB" }, rating: "4.9 ★", reviews: [{ author: "Jorge", text: "Confiable." }] },
+
+            { id: 21, name: "ASUS ROG Strix SCAR 18", brand: "ASUS", category: "laptops", catLabel: "Laptops", condition: "Gama Extrema", isHighEnd: true, priceBs: 39975, tags: ["18\" 240Hz"], imagenes: ["img/rog-strix-scar-18-1.webp", "img/rog-strix-scar-18-2.webp"], youtubeId: "", summary: "Reemplazo de PC.", specs: { Pantalla: "18\"" }, rating: "5.0 ★", reviews: [{ author: "Mauricio", text: "Espectacular." }] },
+            { id: 22, name: "ASUS ROG Zephyrus G16", brand: "ASUS", category: "laptops", catLabel: "Laptops", condition: "Ultraliviana", isHighEnd: true, priceBs: 18910, tags: ["Aluminio CNC"], imagenes: ["img/rog-zephyrus-g16-1.webp", "img/rog-zephyrus-g16-2.webp"], youtubeId: "", summary: "Portátil y potente.", specs: { Pantalla: "16\"" }, rating: "4.9 ★", reviews: [{ author: "Valeria", text: "Muy liviana." }] },
+            { id: 23, name: "ASUS TUF Gaming A16", brand: "ASUS", category: "laptops", catLabel: "Laptops", condition: "Nueva Sellada", isHighEnd: false, priceBs: 14213, tags: ["MIL-STD-810H"], imagenes: ["img/asus-tuf-a16-1.webp", "img/asus-tuf-a16-2.webp"], youtubeId: "", summary: "Grado militar.", specs: { Pantalla: "16\"" }, rating: "4.8 ★", reviews: [{ author: "Álvaro", text: "Resistente." }] },
+
+            { id: 24, name: "Wooting 60HE+", brand: "Wooting", category: "perifericos", subCat: "teclados", catLabel: "Periféricos Gaming", condition: "Competitivo eSports", isHighEnd: true, priceBs: 2600, oldPriceBs: 2850, tags: ["60% Magnético", "Rapid Trigger"], imagenes: ["img/wooting-60he-plus-1.webp", "img/wooting-60he-plus-2.webp"], youtubeId: "", summary: "Teclado con Rapid Trigger.", specs: { Tipo: "Teclado Magnético" }, rating: "5.0 ★", reviews: [{ author: "Iker", text: "Lo mejor para FPS." }] },
+            { id: 25, name: "Wooting 80HE", brand: "Wooting", category: "perifericos", subCat: "teclados", catLabel: "Periféricos Gaming", condition: "Nuevo Lanzamiento", isHighEnd: true, priceBs: 3800, tags: ["80% TKL", "8000Hz"], imagenes: ["img/wooting-80he-1.webp", "img/wooting-80he-2.webp"], youtubeId: "", summary: "Formato 80% con 8000Hz.", specs: { Tipo: "Teclado TKL" }, rating: "5.0 ★", reviews: [{ author: "Santiago", text: "Increíble respuesta." }] },
+            { id: 26, name: "Logitech G Pro X Superlight 2", brand: "Logitech", category: "perifericos", subCat: "mouses", catLabel: "Periféricos Gaming", condition: "Pro eSports", isHighEnd: false, priceBs: 2200, oldPriceBs: 2420, tags: ["60g Peso", "Sensor HERO 2"], imagenes: ["img/logitech-superlight-2-1.webp", "img/logitech-superlight-2-2.webp"], youtubeId: "", summary: "Mouse ultraligero.", specs: { Peso: "60g" }, rating: "4.9 ★", reviews: [{ author: "Tomás", text: "Súper ligero." }] },
+            { id: 27, name: "Razer Viper V3 Pro", brand: "Razer", category: "perifericos", subCat: "mouses", catLabel: "Periféricos Gaming", condition: "Pro eSports", isHighEnd: false, priceBs: 2300, tags: ["54g", "Focus Pro 35K"], imagenes: ["img/razer-viper-v3-pro-1.webp", "img/razer-viper-v3-pro-2.webp"], youtubeId: "", summary: "54 gramos de precisión.", specs: { Peso: "54g" }, rating: "5.0 ★", reviews: [{ author: "Mateo", text: "Una pluma." }] },
+            { id: 28, name: "HyperX Cloud III Wireless", brand: "HyperX", category: "perifericos", subCat: "audifonos", catLabel: "Periféricos Gaming", condition: "En Stock", isHighEnd: false, priceBs: 1450, oldPriceBs: 1620, tags: ["120h Batería", "DTS Audio"], imagenes: ["img/hyperx-cloud-3-1.webp", "img/hyperx-cloud-3-2.webp"], youtubeId: "", summary: "Comodidad legendaria y 120 horas de batería.", specs: { Conectividad: "Inalámbrico 2.4GHz" }, rating: "4.9 ★", reviews: [{ author: "David", text: "La batería dura muchísimo." }] },
+            { id: 29, name: "Logitech G Pro X 2 Lightspeed", brand: "Logitech", category: "perifericos", subCat: "audifonos", catLabel: "Periféricos Gaming", condition: "Gama Entusiasta", isHighEnd: true, priceBs: 2450, tags: ["Drivers Grafeno", "Dolby Atmos"], imagenes: ["img/logitech-g-pro-x-2-1.webp", "img/logitech-g-pro-x-2-2.webp"], youtubeId: "", summary: "Drivers de grafeno para audio competitivo profesional.", specs: { Conectividad: "Tri-mode" }, rating: "5.0 ★", reviews: [{ author: "Andrés", text: "Se escucha cada paso en los juegos." }] },
+            { id: 30, name: "Razer BlackShark V2 Pro (2023)", brand: "Razer", category: "perifericos", subCat: "audifonos", catLabel: "Periféricos Gaming", condition: "Pro eSports", isHighEnd: false, priceBs: 1980, tags: ["Micrófono TriForce", "THX Spatial"], imagenes: ["img/razer-blackshark-v2-pro-1.webp", "img/razer-blackshark-v2-pro-2.webp"], youtubeId: "", summary: "Micrófono supercardioide de nivel profesional.", specs: { Conectividad: "Bluetooth / 2.4GHz" }, rating: "4.8 ★", reviews: [{ author: "Gabriel", text: "El micrófono se escucha clarísimo." }] }
+        ];
+
+        let isAdmin = false;
+        let tempProductImages = [];
+        let currentCurrency = 'BOB';
+        let activeCategory = 'todos';
+        let activeSubCategory = 'todos';
+        let activeBrand = null;
+        let onlyHighEnd = false;
+        let cardImgState = {};
+        let activeProduct = null;
+        let lastMainView = 'home'; // 'home' o 'store'
+        let cart = [];
+
+        function syncRateDisplays() {
+            const label = `Bs ${TIPO_CAMBIO.toFixed(2)}`;
+            const widgetEl = document.getElementById('rateWidgetValue');
+            const adminEl = document.getElementById('adminRateLabel');
+            if (widgetEl) widgetEl.innerText = label;
+            if (adminEl) adminEl.innerText = `Tasa: ${label}`;
+        }
+
+        function applySavedHeroVideo() {
+            const savedSrc = localStorage.getItem('digiya_hero_video') || DEFAULT_HERO_VIDEO;
+            const sourceEl = document.getElementById('heroVideoSource');
+            const videoEl = document.getElementById('heroBgVideo');
+            if (sourceEl && videoEl) {
+                sourceEl.src = savedSrc;
+                videoEl.load();
+                videoEl.play().catch(() => {});
+            }
+        }
+
+        syncRateDisplays();
+        applySavedHeroVideo();
+
+        try {
+            const savedProducts = localStorage.getItem('digiya_products');
+            if (savedProducts) {
+                const parsedProducts = JSON.parse(savedProducts);
+                if (!Array.isArray(parsedProducts) || parsedProducts.some(item =>
+                    !item || typeof item !== 'object' || !Number.isFinite(Number(item.id)) ||
+                    typeof item.name !== 'string' || typeof item.category !== 'string' ||
+                    !Array.isArray(item.imagenes)
+                )) {
+                    throw new Error('El catálogo guardado no tiene el formato esperado.');
+                }
+                products.splice(0, products.length, ...parsedProducts);
+            }
+        } catch (error) {
+            console.error('No se pudo cargar el catálogo guardado:', error);
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+        }
+
+        function saveProducts() {
+            try {
+                localStorage.setItem('digiya_products', JSON.stringify(products));
+                return true;
+            } catch (error) {
+                console.error('No se pudo guardar el catálogo:', error);
+                alert('No se pudieron guardar los cambios en este navegador. Intenta subir menos fotos o más ligeras.');
+                return false;
+            }
+        }
+
+        function formatMoney(amount, curr) {
+            if (curr === 'USD') {
+                return "US$ " + amount.toLocaleString('en-US', { minimumFractionDigits: amount % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+            }
+            return "Bs " + amount.toLocaleString('es-BO', { minimumFractionDigits: amount % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+        }
+
+        function getPrices(item) {
+            let bs, usd;
+            if (item.priceBs !== undefined) {
+                bs = item.priceBs;
+                usd = bs / TIPO_CAMBIO;
+            } else {
+                usd = item.priceUsd;
+                bs = usd * TIPO_CAMBIO;
+            }
+
+            let oldBs = null, oldUsd = null;
+            if (item.oldPriceBs !== undefined && item.oldPriceBs > bs) {
+                oldBs = item.oldPriceBs;
+                oldUsd = oldBs / TIPO_CAMBIO;
+            } else if (item.oldPriceUsd !== undefined && item.oldPriceUsd > usd) {
+                oldUsd = item.oldPriceUsd;
+                oldBs = oldUsd * TIPO_CAMBIO;
+            }
+
+            return {
+                bs,
+                usd,
+                bsText: formatMoney(bs, 'BOB'),
+                usdText: formatMoney(usd, 'USD'),
+                hasOffer: oldBs !== null,
+                oldBsText: oldBs !== null ? formatMoney(oldBs, 'BOB') : '',
+                oldUsdText: oldUsd !== null ? formatMoney(oldUsd, 'USD') : ''
+            };
+        }
+
+        function setCurrency(curr) {
+            currentCurrency = curr;
+            document.getElementById('btnUsd').className = curr === 'USD' ? "px-2.5 sm:px-3 py-1 rounded-full bg-brandOrange text-white shadow-sm cursor-pointer" : "px-2.5 sm:px-3 py-1 rounded-full text-neutral-400 hover:text-white cursor-pointer";
+            document.getElementById('btnBob').className = curr === 'BOB' ? "px-2.5 sm:px-3 py-1 rounded-full bg-brandOrange text-white shadow-sm cursor-pointer" : "px-2.5 sm:px-3 py-1 rounded-full text-neutral-400 hover:text-white cursor-pointer";
+            
+            const dUsd = document.getElementById('detailBtnUsd');
+            const dBob = document.getElementById('detailBtnBob');
+            if (dUsd && dBob) {
+                dUsd.className = curr === 'USD' ? "px-3.5 py-1 rounded-full bg-brandOrange text-white cursor-pointer" : "px-3.5 py-1 rounded-full text-neutral-400 hover:text-white cursor-pointer";
+                dBob.className = curr === 'BOB' ? "px-3.5 py-1 rounded-full bg-brandOrange text-white cursor-pointer" : "px-3.5 py-1 rounded-full text-neutral-400 hover:text-white cursor-pointer";
+            }
+            renderFeaturedHome();
+            applyFilters();
+            if (activeProduct) renderDetailPrices(activeProduct);
+            renderCart();
+        }
+
+        function getCategoryIcon(cat) {
+            const map = { graficas: 'fa-display', procesadores: 'fa-microchip', placas: 'fa-server', ram: 'fa-memory', almacenamiento: 'fa-hard-drive', laptops: 'fa-laptop', perifericos: 'fa-keyboard' };
+            return map[cat] || 'fa-box';
+        }
+
+        // Ilustraciones SVG por producto (respaldo si falta archivo local)
+        const artCache = {};
+        function productArt(item, idx) {
+            const key = item.id + '|' + item.name + '|' + idx;
+            if (artCache[key]) return artCache[key];
+            const BRAND = { nvidia: '#76B900', gigabyte: '#FF6A13', zotac: '#2E8BFF', inno3d: '#E60012', asus: '#00AEEF', msi: '#E4002B', ryzen: '#ED1C24', intel: '#0A8CF0', corsair: '#FFD100', 'g.skill': '#E4002B', kingston: '#E4002B', samsung: '#4A6CF7', wooting: '#F5B301', logitech: '#00B8FC', razer: '#44D62C', hyperx: '#E4002B' };
+            const c = BRAND[String(item.brand || '').toLowerCase()] || '#F97316';
+            const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            const dk = '#1a1a1a', md = '#2c2c2c', lt = '#454545', gold = '#c9a24b';
+            const name = String(item.name || '');
+            const brandUp = String(item.brand || '').toUpperCase();
+            const cap = (item.specs && (item.specs.Capacidad || item.specs.VRAM)) || '';
+            const row = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+            const fan = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0b0b0b" stroke="${c}" stroke-width="3"/>` +
+                [0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="${x}" cy="${y - r * 0.5}" rx="${r * 0.17}" ry="${r * 0.42}" fill="${lt}" transform="rotate(${a} ${x} ${y})"/>`).join('') +
+                `<circle cx="${x}" cy="${y}" r="${r * 0.2}" fill="${c}"/>`;
+            let g;
+            if (item.category === 'graficas') {
+                g = `<rect x="40" y="130" width="320" height="120" rx="14" fill="${dk}" stroke="${lt}" stroke-width="3"/><rect x="40" y="228" width="320" height="22" rx="8" fill="${c}" opacity=".9"/>` +
+                    fan(125, 180, 40) + fan(275, 180, 40) +
+                    `<text x="200" y="244" text-anchor="middle" font-size="13" font-weight="800" fill="#111">${esc(cap)}</text><rect x="90" y="250" width="150" height="14" fill="${gold}"/><rect x="326" y="140" width="24" height="8" rx="3" fill="${c}"/>`;
+            } else if (item.category === 'procesadores') {
+                const model = name.replace(/^(Ryzen|Intel)\s*/i, '').slice(0, 22);
+                g = row(12, i => `<rect x="${118 + i * 13}" y="94" width="6" height="12" fill="${gold}"/><rect x="${118 + i * 13}" y="294" width="6" height="12" fill="${gold}"/><rect x="94" y="${118 + i * 13}" width="12" height="6" fill="${gold}"/><rect x="294" y="${118 + i * 13}" width="12" height="6" fill="${gold}"/>`) +
+                    `<rect x="106" y="106" width="188" height="188" rx="16" fill="#1d1d1d" stroke="${lt}" stroke-width="3"/><rect x="128" y="128" width="144" height="144" rx="10" fill="#d4d4d4"/><rect x="128" y="128" width="144" height="144" rx="10" fill="url(#gl)" opacity=".4"/>` +
+                    `<text x="200" y="196" text-anchor="middle" font-size="26" font-weight="800" fill="#1b1b1b">${esc(brandUp)}</text><text x="200" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#333">${esc(model)}</text>`;
+            } else if (item.category === 'placas') {
+                g = `<rect x="60" y="70" width="280" height="260" rx="10" fill="#161616" stroke="${lt}" stroke-width="3"/><rect x="108" y="108" width="84" height="84" rx="6" fill="${md}" stroke="${c}" stroke-width="3"/><rect x="128" y="128" width="44" height="44" fill="#0b0b0b"/>` +
+                    `<rect x="72" y="100" width="26" height="110" rx="4" fill="${md}"/><rect x="108" y="78" width="110" height="20" rx="4" fill="${md}"/>` +
+                    row(4, i => `<rect x="${232 + i * 24}" y="96" width="12" height="120" rx="3" fill="${i % 2 ? lt : c}" opacity=".85"/>`) +
+                    `<rect x="92" y="212" width="130" height="22" rx="4" fill="${md}" stroke="${c}"/><rect x="92" y="248" width="216" height="12" rx="3" fill="${lt}"/><rect x="92" y="272" width="216" height="12" rx="3" fill="${lt}"/><rect x="262" y="298" width="40" height="22" rx="5" fill="${c}" opacity=".8"/>`;
+            } else if (item.category === 'ram') {
+                g = [100, 200].map(y => `<rect x="40" y="${y}" width="320" height="70" rx="8" fill="${dk}" stroke="${lt}" stroke-width="2"/><rect x="40" y="${y}" width="320" height="16" rx="6" fill="${c}" opacity=".9"/><rect x="54" y="${y + 24}" width="292" height="30" rx="4" fill="${md}"/>` +
+                    `<text x="200" y="${y + 45}" text-anchor="middle" font-size="16" font-weight="800" fill="#f5f5f5">${esc(brandUp)} ${esc(cap)}</text><rect x="52" y="${y + 60}" width="296" height="6" fill="${gold}"/>`).join('');
+            } else if (item.category === 'almacenamiento') {
+                g = `<rect x="30" y="178" width="30" height="44" rx="3" fill="${gold}"/><rect x="56" y="162" width="300" height="76" rx="8" fill="#101010" stroke="${lt}" stroke-width="3"/><rect x="66" y="174" width="28" height="52" rx="3" fill="#0b0b0b" stroke="${lt}"/>` +
+                    `<rect x="104" y="172" width="240" height="56" rx="6" fill="${md}"/><rect x="104" y="172" width="6" height="56" fill="${c}"/><text x="124" y="194" font-size="12" font-weight="700" letter-spacing="2" fill="${c}">${esc(brandUp)}</text><text x="124" y="218" font-size="20" font-weight="800" fill="#fff">${esc(cap)}</text>`;
+            } else if (item.category === 'laptops') {
+                g = `<rect x="86" y="86" width="228" height="158" rx="10" fill="#0b0b0b" stroke="${lt}" stroke-width="6"/><rect x="98" y="98" width="204" height="134" rx="4" fill="url(#gl)"/><text x="200" y="172" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" opacity=".9">${esc(brandUp)}</text>` +
+                    `<path d="M56 252 H344 L326 284 H74 Z" fill="${md}" stroke="${lt}" stroke-width="3"/>` + row(10, i => `<rect x="${92 + i * 21}" y="259" width="16" height="6" rx="2" fill="${lt}"/>`) + `<rect x="176" y="270" width="48" height="8" rx="3" fill="${lt}"/>`;
+            } else if (item.subCat === 'teclados') {
+                g = `<rect x="36" y="120" width="328" height="160" rx="16" fill="${dk}" stroke="${lt}" stroke-width="3"/>` +
+                    [0, 1, 2].map(r => row(11, i => `<rect x="${50 + i * 27.5}" y="${136 + r * 30}" width="23" height="25" rx="4" fill="${md}" stroke="${c}" stroke-opacity="${r === 0 ? 0.9 : 0.35}"/>`)).join('') +
+                    `<rect x="50" y="226" width="40" height="25" rx="4" fill="${md}" stroke="${c}" stroke-opacity=".35"/><rect x="100" y="226" width="170" height="25" rx="4" fill="${md}" stroke="${c}" stroke-opacity=".6"/><rect x="280" y="226" width="70" height="25" rx="4" fill="${md}" stroke="${c}" stroke-opacity=".35"/>`;
+            } else if (item.subCat === 'mouses') {
+                g = `<path d="M200 66 C262 66 292 118 292 192 C292 272 252 334 200 334 C148 334 108 272 108 192 C108 118 138 66 200 66Z" fill="${dk}" stroke="${lt}" stroke-width="4"/><path d="M108 178 C150 190 250 190 292 178" fill="none" stroke="${lt}" stroke-width="3"/><line x1="200" y1="66" x2="200" y2="184" stroke="${lt}" stroke-width="3"/><rect x="190" y="108" width="20" height="44" rx="10" fill="${c}"/><circle cx="200" cy="262" r="16" fill="none" stroke="${c}" stroke-width="3"/>`;
+            } else if (item.subCat === 'audifonos') {
+                g = `<path d="M112 206 C112 84 288 84 288 206" fill="none" stroke="${lt}" stroke-width="16" stroke-linecap="round"/><path d="M112 206 C112 96 288 96 288 206" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>` +
+                    `<rect x="76" y="180" width="64" height="112" rx="28" fill="${dk}" stroke="${c}" stroke-width="4"/><rect x="260" y="180" width="64" height="112" rx="28" fill="${dk}" stroke="${c}" stroke-width="4"/><rect x="132" y="200" width="14" height="72" rx="7" fill="${md}"/><rect x="254" y="200" width="14" height="72" rx="7" fill="${md}"/><path d="M92 288 Q88 336 140 338" fill="none" stroke="${lt}" stroke-width="6" stroke-linecap="round"/><circle cx="146" cy="338" r="9" fill="${c}"/>`;
+            } else {
+                g = `<rect x="110" y="110" width="180" height="180" rx="20" fill="${dk}" stroke="${c}" stroke-width="4"/>`;
+            }
+            const words = name.split(' ');
+            let l1 = '', l2 = '';
+            words.forEach(w => { if (!l2 && (l1 + ' ' + w).trim().length <= 24) l1 = (l1 + ' ' + w).trim(); else l2 = (l2 + ' ' + w).trim(); });
+            const t = (y, s, size, fill, extra = '') => `<text x="200" y="${y}" text-anchor="middle" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
+            let body;
+            if (idx === 1) {
+                let tags = [], tot = 0;
+                (item.tags || []).forEach(s => { s = String(s).slice(0, 18); const w = s.length * 7.2 + 24; if (tags.length < 3 && tot + w + 8 <= 370) { tags.push([s, w]); tot += w + 8; } });
+                let x = 200 - (tot - 8) / 2;
+                const pills = tags.map(([s, w]) => { const r = `<rect x="${x}" y="222" width="${w}" height="28" rx="14" fill="${c}" fill-opacity=".18" stroke="${c}"/><text x="${x + w / 2}" y="241" text-anchor="middle" font-size="12" font-weight="700" fill="#f5f5f5">${esc(s)}</text>`; x += w + 8; return r; }).join('');
+                body = `<g transform="translate(200 118) scale(.6) translate(-200 -200)">${g}</g>${pills}` + t(284, item.condition || '', 12, c, 'font-weight="700" letter-spacing="1"') + t(318, l1, 18, '#f5f5f5', 'font-weight="800"') + (l2 ? t(340, l2, 18, '#f5f5f5', 'font-weight="800"') : '') + t(372, 'VISTA DETALLE', 10, '#737373', 'letter-spacing="3"');
+            } else {
+                body = `<g transform="translate(200 166) scale(.88) translate(-200 -200)">${g}</g>` + t(318, brandUp, 12, c, 'font-weight="700" letter-spacing="3"') + t(342, l1, 18, '#f5f5f5', 'font-weight="800"') + (l2 ? t(364, l2, 18, '#f5f5f5', 'font-weight="800"') : '');
+            }
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" font-family="Arial,Helvetica,sans-serif"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#111"/></linearGradient><radialGradient id="bg"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><rect width="400" height="400" fill="#0e0e0e"/><circle cx="200" cy="180" r="190" fill="url(#bg)"/>${body}</svg>`;
+            return (artCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+        }
+
+        function buildImageHtml(item, idx, imgClass = "w-full h-full object-contain p-3") {
+            const imgs = Array.isArray(item.imagenes) && item.imagenes.length > 0 ? item.imagenes : ['img/custom-product.webp'];
+            const safeIdx = idx < imgs.length ? idx : 0;
+            const src = imgs[safeIdx];
+            const icon = getCategoryIcon(item.category);
+            let art = '';
+            try { art = productArt(item, safeIdx); } catch (e) { console.error(e); }
+            return `
+                <img src="${escapeHtml(src)}" data-art="${art}" alt="${escapeHtml(item.name)}" class="${imgClass}" onerror="this.onerror=null; if (this.dataset.art) { this.src = this.dataset.art; } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }">
+                <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-4 text-center bg-base">
+                    <i class="fa-solid ${icon} text-2xl text-brandOrange/80 mb-2"></i>
+                    <span class="text-[11px] font-semibold text-neutral-300 line-clamp-1">${escapeHtml(item.name)}</span>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // CONSTRUCCIÓN DE TARJETA ESTILO CYREX (5 POR FILA)
+        // ==========================================
+        function buildProductCardHtml(item, indexInGrid, contextPrefix = 'store') {
+            const totalImgs = Array.isArray(item.imagenes) && item.imagenes.length > 0 ? item.imagenes.length : 1;
+            if (cardImgState[item.id] === undefined || cardImgState[item.id] >= totalImgs) {
+                cardImgState[item.id] = 0;
+            }
+            const idx = cardImgState[item.id];
+            const prices = getPrices(item);
+            const primaryPrice = currentCurrency === 'USD' ? prices.usdText : prices.bsText;
+            const secondaryPrice = currentCurrency === 'USD' ? prices.bsText : prices.usdText;
+            const oldPriceText = currentCurrency === 'USD' ? prices.oldUsdText : prices.oldBsText;
+            const currencyCode = currentCurrency === 'USD' ? 'USD' : 'BOB';
+
+            // Badge Oferta o Condición estilo Cyrex
+            const topLeftBadge = prices.hasOffer
+                ? `<span class="absolute top-2.5 left-2.5 z-10 bg-black/85 border border-brandOrange text-brandOrange text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">Oferta</span>`
+                : `<span class="absolute top-2.5 left-2.5 z-10 ${item.isHighEnd ? 'bg-gradient-to-r from-brandOrange to-brandFire text-white' : 'bg-black/80 border border-borderSubtle text-neutral-300'} text-[10px] font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(item.condition)}</span>`;
+
+            const imgSwitcherBtn = totalImgs > 1 ? `
+                <button onclick="toggleCardImage(${item.id}, event, '${contextPrefix}')" class="absolute top-2.5 right-2.5 z-10 bg-black/85 hover:bg-brandOrange text-neutral-300 hover:text-white border border-borderSubtle text-[10px] font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer">
+                    <span id="${contextPrefix}-badge-${item.id}">${idx + 1}/${totalImgs}</span>
+                </button>
+            ` : '';
+
+            const adminPriceEditor = (isAdmin && contextPrefix === 'store') ? `
+                <div class="mt-3 pt-2.5 border-t border-borderSubtle space-y-2" onclick="event.stopPropagation()">
+                    <div class="flex items-center gap-1.5">
+                        <input id="adminPrice-${item.id}" type="number" min="0" step="0.01" value="${prices.bs}" aria-label="Nuevo precio en bolivianos" class="min-w-0 w-full bg-base border border-borderSubtle rounded-lg px-2 py-1 text-xs text-white">
+                        <button onclick="updateProductPrice(${item.id}, document.getElementById('adminPrice-${item.id}').value, event)" class="bg-brandOrange hover:bg-brandOrangeHover text-white px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer">Bs</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="openEditProductModal(${item.id}, event)" class="bg-base hover:bg-neutral-800 border border-borderSubtle text-white py-1 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-pen text-brandOrange"></i> Editar
+                        </button>
+                        <button onclick="deleteProduct(${item.id}, event)" class="bg-red-950/50 hover:bg-red-600 border border-red-900/60 text-red-300 hover:text-white py-1 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-trash"></i> Borrar
+                        </button>
+                    </div>
+                </div>
+            ` : '';
+
+            // Retraso escalonado por columna (0, 60ms, 120ms, 180ms, 240ms) para efecto ola
+            const waveDelayMs = (indexInGrid % 5) * 60;
+
+            return `
+                <article onclick="openProductDetail(${item.id})" style="transition-delay: ${waveDelayMs}ms"
+                         class="product-card bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-brandOrange rounded-2xl overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="aspect-square bg-[#101010] border-b border-borderSubtle/80 relative overflow-hidden flex items-center justify-center">
+                        ${topLeftBadge}
+                        ${imgSwitcherBtn}
+                        <div id="${contextPrefix}-img-box-${item.id}" class="w-full h-full flex items-center justify-center">
+                            ${buildImageHtml(item, idx, "w-full h-full object-contain p-3.5 group-hover:scale-105 transition-transform duration-300")}
+                        </div>
+                    </div>
+                    <div class="p-3.5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 group-hover:text-brandOrange transition-colors">
+                                ${escapeHtml(item.catLabel)}
+                            </div>
+                            <h3 class="text-white font-bold text-[13px] leading-snug mt-1 group-hover:text-brandOrange transition-colors line-clamp-2 min-h-[36px]">
+                                ${escapeHtml(item.name)}
+                            </h3>
+                        </div>
+
+                        <div class="mt-3 pt-2.5 border-t border-borderSubtle/70 flex items-end justify-between gap-2">
+                            <div class="min-w-0">
+                                ${prices.hasOffer ? `<div class="text-[11px] font-medium text-neutral-500 line-through leading-none mb-1">${oldPriceText}</div>` : ''}
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-base font-extrabold text-brandOrange leading-none">${primaryPrice}</span>
+                                    <span class="text-[9px] font-bold text-neutral-500">${currencyCode}</span>
+                                </div>
+                                <div class="text-[10px] font-medium text-neutral-400 mt-1">${secondaryPrice}</div>
+                            </div>
+                            <button onclick="quickAddToCart(${item.id}, event, this)" aria-label="Agregar al carrito"
+                                    class="w-8 h-8 rounded-full bg-base hover:bg-brandOrange border border-borderSubtle hover:border-brandOrange text-neutral-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                                <i class="fa-solid fa-cart-plus text-xs"></i>
+                            </button>
+                        </div>
+                        ${adminPriceEditor}
+                    </div>
+                </article>
+            `;
+        }
+
+        // Observador para animación en ola al bajar por la página
+        let cardScrollObserver = null;
+        function observeProductCards(containerEl) {
+            if (!containerEl) return;
+            const cards = containerEl.querySelectorAll('.product-card');
+            if (!('IntersectionObserver' in window)) {
+                cards.forEach(c => c.classList.add('is-visible'));
+                return;
+            }
+            if (!cardScrollObserver) {
+                cardScrollObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            cardScrollObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+            }
+            cards.forEach(card => cardScrollObserver.observe(card));
+        }
+
+        function renderFeaturedHome() {
+            const grid = document.getElementById('featuredGrid');
+            const totalBadge = document.getElementById('totalCatalogCount');
+            if (totalBadge) totalBadge.innerText = products.length;
+            if (!grid) return;
+
+            // Seleccionar 5 productos variados (priorizando ofertas / gama alta)
+            const featured = [
+                products.find(p => p.id === 5),
+                products.find(p => p.id === 9),
+                products.find(p => p.id === 24),
+                products.find(p => p.id === 26),
+                products.find(p => p.id === 20)
+            ].filter(Boolean);
+
+            while (featured.length < 5 && featured.length < products.length) {
+                const next = products.find(p => !featured.includes(p));
+                if (next) featured.push(next);
+                else break;
+            }
+
+            grid.innerHTML = featured.map((item, i) => buildProductCardHtml(item, i, 'feat')).join('');
+            observeProductCards(grid);
+        }
+
+        function toggleCardImage(id, event, prefix = 'store') {
+            event.stopPropagation();
+            const item = products.find(p => p.id === id);
+            if (!item || !Array.isArray(item.imagenes) || item.imagenes.length <= 1) return;
+            const totalImgs = item.imagenes.length;
+            cardImgState[id] = ((cardImgState[id] || 0) + 1) % totalImgs;
+            const idx = cardImgState[id];
+            const badgeEl = document.getElementById(`${prefix}-badge-${id}`);
+            if (badgeEl) badgeEl.innerText = `${idx + 1}/${totalImgs}`;
+            const boxEl = document.getElementById(`${prefix}-img-box-${id}`);
+            if (boxEl) {
+                boxEl.innerHTML = buildImageHtml(item, idx, "w-full h-full object-contain p-3.5 group-hover:scale-105 transition-transform duration-300");
+            }
+        }
+
+        // ==========================================
+        // NAVEGACIÓN POR VISTAS Y RUTAS URL
+        // ==========================================
+        function updateNavbarActiveState(activeKey) {
+            ['inicio', 'tienda', 'perifericos', 'laptops', 'marcas', 'highend', 'contacto'].forEach(key => {
+                const btn = document.getElementById(`nav-${key}`);
+                if (!btn) return;
+                btn.className = key === activeKey
+                    ? `py-3 px-2.5 text-white border-b-2 border-brandOrange flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${key === 'contacto' ? 'ml-auto' : ''}`
+                    : `py-3 px-2.5 text-neutral-300 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${key === 'contacto' ? 'ml-auto' : ''}`;
+            });
+        }
+
+        function showHomeView(updateUrl = true) {
+            activeProduct = null;
+            lastMainView = 'home';
+            document.getElementById('detailVideoBox').innerHTML = '';
+            document.getElementById('storeView').classList.add('hidden');
+            document.getElementById('productDetailView').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+            updateNavbarActiveState('inicio');
+            renderFeaturedHome();
+            if (updateUrl) {
+                history.pushState({ view: 'home' }, '', window.location.pathname);
+            }
+        }
+
+        function openStoreView(options = {}, updateUrl = true) {
+            activeProduct = null;
+            lastMainView = 'store';
+            document.getElementById('detailVideoBox').innerHTML = '';
+
+            if (options.category !== undefined) activeCategory = options.category;
+            if (options.subCat !== undefined) activeSubCategory = options.subCat;
+            else if (options.category !== undefined && options.category !== 'perifericos') activeSubCategory = 'todos';
+
+            activeBrand = options.brand !== undefined ? options.brand : null;
+            onlyHighEnd = Boolean(options.highEnd);
+
+            if (options.search !== undefined) {
+                searchDesktop.value = options.search;
+                searchMobile.value = options.search;
+            }
+
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('productDetailView').classList.add('hidden');
+            document.getElementById('storeView').classList.remove('hidden');
+
+            // Subir suavemente hasta arriba al abrir una categoría
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Mostrar/ocultar subfiltros de periféricos
+            const subFilters = document.getElementById('subCategoryFilters');
+            if (activeCategory === 'perifericos') {
+                subFilters.classList.remove('hidden');
+                subFilters.classList.add('flex');
+                updateSubCategoryPills(activeSubCategory);
+            } else {
+                subFilters.classList.add('hidden');
+                subFilters.classList.remove('flex');
+            }
+
+            updateCategoryPills(activeCategory);
+
+            // Actualizar estado activo del navbar
+            if (onlyHighEnd) updateNavbarActiveState('highend');
+            else if (activeCategory === 'perifericos') updateNavbarActiveState('perifericos');
+            else if (activeCategory === 'laptops') updateNavbarActiveState('laptops');
+            else updateNavbarActiveState('tienda');
+
+            if (updateUrl) {
+                const params = new URLSearchParams();
+                params.set('view', 'tienda');
+                if (activeCategory !== 'todos') params.set('category', activeCategory);
+                if (activeCategory === 'perifericos' && activeSubCategory !== 'todos') params.set('sub', activeSubCategory);
+                if (activeBrand) params.set('brand', activeBrand);
+                if (onlyHighEnd) params.set('highend', '1');
+                history.pushState({ view: 'store', category: activeCategory, subCat: activeSubCategory, brand: activeBrand, highEnd: onlyHighEnd }, '', `?${params.toString()}`);
+            }
+
+            applyFilters();
+        }
+
+        function toggleMegaMenu() {
+            const panel = document.getElementById('megaMenuPanel');
+            const chevron = document.getElementById('megaChevron');
+            const navBtn = document.getElementById('nav-componentes');
+            const isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                navBtn.classList.add('text-white', 'border-brandOrange');
+            } else {
+                panel.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+                navBtn.classList.remove('text-white', 'border-brandOrange');
+            }
+        }
+
+        function selectCategoryAndCloseMega(cat) {
+            const panel = document.getElementById('megaMenuPanel');
+            if (!panel.classList.contains('hidden')) toggleMegaMenu();
+            openStoreView({ category: cat, subCat: 'todos', brand: null, highEnd: false });
+        }
+
+        const searchDesktop = document.getElementById('searchInput');
+        const searchMobile = document.getElementById('searchInputMobile');
+
+        function handleSearchInput(val) {
+            if (document.getElementById('storeView').classList.contains('hidden')) {
+                openStoreView({ category: 'todos', search: val });
+            } else {
+                activeBrand = null;
+                onlyHighEnd = false;
+                applyFilters();
+            }
+        }
+
+        searchDesktop.addEventListener('input', (e) => { searchMobile.value = e.target.value; handleSearchInput(e.target.value); });
+        searchMobile.addEventListener('input', (e) => { searchDesktop.value = e.target.value; handleSearchInput(e.target.value); });
+
+        function updateCategoryPills(cat) {
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.className = "cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer";
+            });
+            const activePill = document.getElementById(`pill-${cat}`);
+            if (activePill) activePill.className = "cat-pill px-4 py-2 rounded-full text-xs font-bold bg-brandOrange text-white shrink-0 cursor-pointer";
+        }
+
+        function updateSubCategoryPills(subCat) {
+            ['todos', 'teclados', 'mouses', 'audifonos'].forEach(sub => {
+                const btn = document.getElementById(`sub-${sub}`);
+                if (btn) {
+                    btn.className = sub === subCat 
+                        ? "px-3.5 py-1.5 rounded-full text-xs font-bold bg-brandOrange text-white shrink-0 cursor-pointer"
+                        : "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface text-neutral-300 border border-borderSubtle hover:border-brandOrange shrink-0 cursor-pointer";
+                }
+            });
+        }
+
+        function filterCategory(cat) {
+            openStoreView({ category: cat, subCat: 'todos', brand: null, highEnd: false });
+        }
+
+        function filterSubCategory(subCat) {
+            openStoreView({ category: 'perifericos', subCat, brand: null, highEnd: false });
+        }
+
+        function filterByBrand(brandName) {
+            openStoreView({ category: 'todos', subCat: 'todos', brand: brandName, highEnd: false });
+        }
+
+        function filterHighEndOffers() {
+            const panel = document.getElementById('megaMenuPanel');
+            if (!panel.classList.contains('hidden')) toggleMegaMenu();
+            openStoreView({ category: 'todos', subCat: 'todos', brand: null, highEnd: true });
+        }
+
+        function resetCatalog() {
+            searchDesktop.value = '';
+            searchMobile.value = '';
+            document.getElementById('sortSelect').value = 'featured';
+            openStoreView({ category: 'todos', subCat: 'todos', brand: null, highEnd: false, search: '' });
+        }
+
+        function applyFilters() {
+            const q = searchDesktop.value.toLowerCase().trim();
+            const sortBy = document.getElementById('sortSelect') ? document.getElementById('sortSelect').value : 'featured';
+
+            let filtered = products.filter(p => {
+                const matchCat = activeCategory === 'todos' || p.category === activeCategory;
+                const matchSubCat = activeCategory !== 'perifericos' || activeSubCategory === 'todos' || p.subCat === activeSubCategory;
+                const matchBrand = !activeBrand || p.brand.toLowerCase().includes(activeBrand.toLowerCase()) || p.name.toLowerCase().includes(activeBrand.toLowerCase());
+                const matchHigh = !onlyHighEnd || p.isHighEnd;
+                const matchText = p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.catLabel.toLowerCase().includes(q) || (p.tags || []).some(t => t.toLowerCase().includes(q));
+                return matchCat && matchSubCat && matchBrand && matchHigh && matchText;
+            });
+
+            if (sortBy === 'price-asc') {
+                filtered = [...filtered].sort((a, b) => getPrices(a).bs - getPrices(b).bs);
+            } else if (sortBy === 'price-desc') {
+                filtered = [...filtered].sort((a, b) => getPrices(b).bs - getPrices(a).bs);
+            } else if (sortBy === 'name-asc') {
+                filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            const catNames = {
+                todos: 'Todo el Catálogo', graficas: 'Tarjetas Gráficas', procesadores: 'Procesadores',
+                placas: 'Placas Madre', ram: 'Memorias RAM', almacenamiento: 'SSD y Almacenamiento',
+                laptops: 'Laptops Gamer', perifericos: 'Periféricos Gaming'
+            };
+            const subNames = { teclados: 'Teclados Gaming', mouses: 'Mouses Gamer', audifonos: 'Audífonos & Headsets' };
+
+            let titleLabel = catNames[activeCategory] || 'Catálogo';
+            if (activeCategory === 'perifericos' && activeSubCategory !== 'todos') {
+                titleLabel = subNames[activeSubCategory] || titleLabel;
+            }
+            if (activeBrand) titleLabel = `Marca: ${activeBrand}`;
+            if (onlyHighEnd) titleLabel = 'Gama Extrema & Lanzamientos';
+
+            document.getElementById('catalogHeading').innerText = `${titleLabel} (${filtered.length})`;
+            document.getElementById('storeBreadcrumbCat').innerText = titleLabel;
+
+            const chipBar = document.getElementById('activeFilterChipBar');
+            const chipText = document.getElementById('activeFilterChipText');
+            if (activeBrand || onlyHighEnd) {
+                chipBar.classList.remove('hidden');
+                chipBar.classList.add('flex');
+                chipText.innerHTML = activeBrand
+                    ? `<i class="fa-solid fa-award"></i> Filtrando por marca: ${escapeHtml(activeBrand)}`
+                    : `<i class="fa-solid fa-fire"></i> Mostrando solo Gama Extrema`;
+            } else {
+                chipBar.classList.add('hidden');
+                chipBar.classList.remove('flex');
+            }
+
+            const grid = document.getElementById('productGrid');
+            const empty = document.getElementById('emptyState');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.classList.remove('hidden');
+            grid.innerHTML = filtered.map((item, idx) => buildProductCardHtml(item, idx, 'store')).join('');
+            observeProductCards(grid);
+        }
+
+        // ==========================================
+        // FICHA DETALLADA DEL PRODUCTO
+        // ==========================================
+        function renderDetailPrices(item) {
+            const prices = getPrices(item);
+            document.getElementById('detailPricePrimary').innerText = currentCurrency === 'USD' ? prices.usdText : prices.bsText;
+            document.getElementById('detailPriceSecondary').innerText = "≈ " + (currentCurrency === 'USD' ? prices.bsText : prices.usdText);
+
+            const oldPriceEl = document.getElementById('detailOldPrice');
+            const offerBadgeEl = document.getElementById('detailOfferBadge');
+            if (prices.hasOffer) {
+                oldPriceEl.classList.remove('hidden');
+                oldPriceEl.innerText = currentCurrency === 'USD' ? prices.oldUsdText : prices.oldBsText;
+                offerBadgeEl.classList.remove('hidden');
+            } else {
+                oldPriceEl.classList.add('hidden');
+                offerBadgeEl.classList.add('hidden');
+            }
+        }
+
+        function buildVideoHtml(item) {
+            if (item.youtubeId && item.youtubeId.trim() !== "") {
+                return `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${item.youtubeId.trim()}" frameborder="0" allowfullscreen></iframe>`;
+            }
+            const ytQuery = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.name + ' review español')}`;
+            return `
+                <div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-base">
+                    <div class="w-11 h-11 rounded-full bg-brandFire/15 border border-brandFire/35 flex items-center justify-center text-brandFire mb-2.5"><i class="fa-solid fa-play text-sm ml-0.5"></i></div>
+                    <p class="text-xs font-bold text-white">Review de ${escapeHtml(item.name)}</p>
+                    <a href="${ytQuery}" target="_blank" class="mt-3 bg-surface hover:bg-surfaceHover border border-borderSubtle text-white text-xs font-semibold px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors">
+                        <i class="fa-brands fa-youtube text-brandFire"></i> Ver review en YouTube
+                    </a>
+                </div>
+            `;
+        }
+
+        function renderDetailThumbnails(item) {
+            const thumbsGrid = document.getElementById('detailThumbsGrid');
+            const imgs = Array.isArray(item.imagenes) && item.imagenes.length > 0 ? item.imagenes : ['img/custom-product.webp'];
+
+            if (imgs.length <= 1) {
+                thumbsGrid.classList.add('hidden');
+                thumbsGrid.innerHTML = '';
+                return;
+            }
+
+            const colsMap = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' };
+            const gridClass = colsMap[imgs.length] || 'grid-cols-4';
+            thumbsGrid.className = `grid ${gridClass} gap-3 mt-4`;
+            thumbsGrid.innerHTML = imgs.map((_, i) => `
+                <button onclick="selectDetailImage(${i})" id="detailThumb-${i}" class="aspect-video bg-base ${i === 0 ? 'border-2 border-brandOrange opacity-100' : 'border border-borderSubtle opacity-60 hover:opacity-100'} rounded-xl overflow-hidden flex items-center justify-center cursor-pointer transition-all">
+                    ${buildImageHtml(item, i, "w-full h-full object-contain p-1.5")}
+                </button>
+            `).join('');
+        }
+
+        function openProductDetail(id, updateUrl = true) {
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+            activeProduct = item;
+
+            const panel = document.getElementById('megaMenuPanel');
+            if (!panel.classList.contains('hidden')) toggleMegaMenu();
+
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('storeView').classList.add('hidden');
+            document.getElementById('productDetailView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (updateUrl) {
+                history.pushState({ view: 'product', productId: id }, '', `?product=${id}`);
+            }
+
+            document.getElementById('detailBreadcrumbCat').innerText = item.catLabel;
+            document.getElementById('detailBreadcrumbName').innerText = item.name;
+            document.getElementById('detailCategory').innerText = item.catLabel;
+            document.getElementById('detailCondition').innerText = item.condition;
+            document.getElementById('detailTitle').innerText = item.name;
+            document.getElementById('detailSummary').innerText = item.summary;
+            document.getElementById('detailRating').innerText = item.rating;
+
+            renderDetailPrices(item);
+            renderDetailThumbnails(item);
+            selectDetailImage(0);
+
+            document.getElementById('detailVideoBox').innerHTML = buildVideoHtml(item);
+
+            const specsContainer = document.getElementById('detailSpecs');
+            specsContainer.innerHTML = '';
+            Object.entries(item.specs).forEach(([key, val]) => {
+                specsContainer.innerHTML += `<div class="px-4 py-3 flex items-center justify-between gap-4"><span class="text-neutral-400 font-medium">${escapeHtml(key)}</span><span class="text-white font-semibold text-right">${escapeHtml(val)}</span></div>`;
+            });
+
+            const reviewsContainer = document.getElementById('detailReviews');
+            reviewsContainer.innerHTML = '';
+            item.reviews.forEach(rev => {
+                reviewsContainer.innerHTML += `<div class="bg-surface border border-borderSubtle rounded-2xl p-4"><div class="flex items-center justify-between text-xs"><span class="font-bold text-white">${escapeHtml(rev.author)}</span><span class="text-brandOrange text-[11px]">★★★★★</span></div><p class="text-xs text-neutral-400 mt-2">"${escapeHtml(rev.text)}"</p></div>`;
+            });
+
+            document.getElementById('detailAddToCartBtn').onclick = () => { addToCart(item.id); toggleCartDrawer(true); };
+            
+            const { bsText, usdText } = getPrices(item);
+            document.getElementById('detailAdvisorBtn').onclick = () => {
+                const msg = `Hola DIGIYA!, quiero consultar por:\n• ${item.name}\n• Precio: ${bsText} / ${usdText}`;
+                window.open(`https://wa.me/${WHATSAPP_ASESOR}?text=${encodeURIComponent(msg)}`, '_blank');
+            };
+        }
+
+        function selectDetailImage(idx) {
+            if (!activeProduct) return;
+            document.getElementById('detailMainImgBox').innerHTML = buildImageHtml(activeProduct, idx, "w-full h-full object-contain p-6");
+            const imgs = activeProduct.imagenes || [];
+            imgs.forEach((_, i) => {
+                const thumb = document.getElementById(`detailThumb-${i}`);
+                if (!thumb) return;
+                thumb.className = i === idx
+                    ? "aspect-video bg-base border-2 border-brandOrange opacity-100 rounded-xl overflow-hidden flex items-center justify-center cursor-pointer transition-all"
+                    : "aspect-video bg-base border border-borderSubtle opacity-60 hover:opacity-100 rounded-xl overflow-hidden flex items-center justify-center cursor-pointer transition-all";
+            });
+        }
+
+        function closeProductDetail() {
+            activeProduct = null;
+            document.getElementById('detailVideoBox').innerHTML = '';
+            document.getElementById('productDetailView').classList.add('hidden');
+            if (lastMainView === 'store') {
+                openStoreView({}, true);
+            } else {
+                showHomeView(true);
+            }
+        }
+
+        // ==========================================
+        // CARRITO LATERAL + FEEDBACK VISUAL
+        // ==========================================
+        function toggleCartDrawer(forceOpen = null) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+            if (forceOpen === true || (forceOpen === null && isClosed)) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function addToCart(id) {
+            const existing = cart.find(c => c.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ id, qty: 1 });
+            renderCart();
+
+            const badge = document.getElementById('cartBadge');
+            if (badge) {
+                badge.classList.remove('cart-badge-pop');
+                void badge.offsetWidth;
+                badge.classList.add('cart-badge-pop');
+            }
+        }
+
+        function quickAddToCart(id, event, btnEl) {
+            event.stopPropagation();
+            addToCart(id);
+            if (btnEl) {
+                const originalHtml = btnEl.innerHTML;
+                btnEl.innerHTML = '<i class="fa-solid fa-check text-xs"></i>';
+                btnEl.classList.add('bg-emerald-600', 'border-emerald-500', 'text-white');
+                setTimeout(() => {
+                    btnEl.innerHTML = originalHtml;
+                    btnEl.classList.remove('bg-emerald-600', 'border-emerald-500', 'text-white');
+                }, 900);
+            }
+            toggleCartDrawer(true);
+        }
+
+        function updateCartQty(id, delta) {
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const countLabel = document.getElementById('cartCountLabel');
+            const totalPrimaryEl = document.getElementById('cartTotalPrimary');
+            const totalSecondaryEl = document.getElementById('cartTotalSecondary');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            badge.innerText = totalItems;
+            countLabel.innerText = `${totalItems} productos`;
+
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true;
+                totalPrimaryEl.innerText = currentCurrency === 'USD' ? 'US$ 0' : 'Bs 0';
+                totalSecondaryEl.innerText = currentCurrency === 'USD' ? '≈ Bs 0' : '≈ US$ 0';
+                container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12"><p class="text-sm font-bold text-white">Tu carrito está vacío</p></div>`;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            container.innerHTML = '';
+            let sumBs = 0, sumUsd = 0;
+
+            cart.forEach(entry => {
+                const product = products.find(p => p.id === entry.id);
+                if (!product) return;
+                const { bs, usd } = getPrices(product);
+                sumBs += bs * entry.qty;
+                sumUsd += usd * entry.qty;
+
+                const displayLinePrice = currentCurrency === 'USD' ? ("US$ " + (usd * entry.qty).toFixed(2)) : ("Bs " + (bs * entry.qty).toFixed(2));
+
+                container.innerHTML += `
+                    <div class="flex items-start gap-3.5 pb-5 border-b border-borderSubtle">
+                        <div class="w-16 h-16 rounded-xl bg-surface border border-borderSubtle overflow-hidden shrink-0 flex items-center justify-center">
+                            ${buildImageHtml(product, 0, "w-full h-full object-contain p-1.5")}
+                        </div>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-xs font-extrabold text-white uppercase leading-snug line-clamp-2">${escapeHtml(product.name)}</h4>
+                                <button onclick="removeFromCart(${product.id})" class="text-neutral-500 hover:text-brandFire text-xs cursor-pointer"><i class="fa-regular fa-trash-can"></i></button>
+                            </div>
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="inline-flex items-center bg-surface border border-borderSubtle rounded-full px-2 py-1 gap-3 text-xs font-bold">
+                                    <button onclick="updateCartQty(${product.id}, -1)" class="text-neutral-400 cursor-pointer px-1">−</button>
+                                    <span class="text-white">${entry.qty}</span>
+                                    <button onclick="updateCartQty(${product.id}, 1)" class="text-neutral-400 cursor-pointer px-1">+</button>
+                                </div>
+                                <span class="text-sm font-extrabold text-white">${displayLinePrice}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            totalPrimaryEl.innerText = currentCurrency === 'USD' ? ("US$ " + sumUsd.toFixed(2)) : ("Bs " + sumBs.toFixed(2));
+            totalSecondaryEl.innerText = "≈ " + (currentCurrency === 'USD' ? ("Bs " + sumBs.toFixed(2)) : ("US$ " + sumUsd.toFixed(2)));
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+            let sumBs = 0, sumUsd = 0, lines = [];
+            cart.forEach((entry, index) => {
+                const product = products.find(p => p.id === entry.id);
+                if (!product) return;
+                const { bs, usd } = getPrices(product);
+                sumBs += bs * entry.qty;
+                sumUsd += usd * entry.qty;
+                lines.push(`${index + 1}. *${product.name}* (x${entry.qty})`);
+            });
+            const msg = `Hola *DIGIYA!*, quiero confirmar este pedido:\n\n` + lines.join('\n') + `\n\n*Total:* Bs ${sumBs.toFixed(2)} / US$ ${sumUsd.toFixed(2)}`;
+            window.open(`https://wa.me/${WHATSAPP_ASESOR}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // ==========================================
+        // DESPLAZAMIENTO EXACTO A SECCIONES (SIN FALLOS DE ALTURA)
+        // ==========================================
+        function goHome(e) {
+            if (e) e.preventDefault();
+            const panel = document.getElementById('megaMenuPanel');
+            if (!panel.classList.contains('hidden')) toggleMegaMenu();
+            showHomeView(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToSection(e, sectionId) {
+            if (e) e.preventDefault();
+            const panel = document.getElementById('megaMenuPanel');
+            if (!panel.classList.contains('hidden')) toggleMegaMenu();
+
+            const wasHidden = document.getElementById('homeView').classList.contains('hidden');
+            if (wasHidden) {
+                showHomeView(true);
+            }
+            updateNavbarActiveState(sectionId);
+
+            // Doble requestAnimationFrame garantiza que el DOM ya se haya dibujado antes de medir
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    const el = document.getElementById(sectionId);
+                    const header = document.getElementById('mainHeader');
+                    if (!el) return;
+                    const headerBottom = header ? header.getBoundingClientRect().bottom : 115;
+                    const targetY = el.getBoundingClientRect().top + window.scrollY - headerBottom - 16;
+                    window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+                });
+            });
+        }
+
+        function handleRouteFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('product');
+            const view = params.get('view');
+
+            if (productId) {
+                openProductDetail(Number(productId), false);
+                return;
+            }
+            if (view === 'tienda') {
+                openStoreView({
+                    category: params.get('category') || 'todos',
+                    subCat: params.get('sub') || 'todos',
+                    brand: params.get('brand') || null,
+                    highEnd: params.get('highend') === '1'
+                }, false);
+                return;
+            }
+            showHomeView(false);
+        }
+
+        window.addEventListener('popstate', handleRouteFromUrl);
+
+        function openPlansModal() { document.getElementById('plansModal').classList.remove('hidden'); document.getElementById('plansModal').classList.add('flex'); }
+        function closePlansModal() { document.getElementById('plansModal').classList.add('hidden'); document.getElementById('plansModal').classList.remove('flex'); }
+        function contactAgency() { window.open(`https://wa.me/${WHATSAPP_ASESOR}?text=${encodeURIComponent("Hola DIGIYA!, me interesa cotizar una web para mi negocio.")}`, '_blank'); }
+        function contactGeneralAdvisor() { window.open(`https://wa.me/${WHATSAPP_ASESOR}?text=${encodeURIComponent("Hola DIGIYA!, necesito asesoría para armar una PC.")}`, '_blank'); }
+
+        // ==========================================
+        // ADMINISTRACIÓN LOCAL (TASA, VIDEO Y PRODUCTOS)
+        // ==========================================
+        function openRateModal() {
+            document.getElementById('rateInput').value = TIPO_CAMBIO;
+            const modal = document.getElementById('rateModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRateModal() {
+            const modal = document.getElementById('rateModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveExchangeRate(event) {
+            event.preventDefault();
+            const val = Number(document.getElementById('rateInput').value);
+            if (!Number.isFinite(val) || val <= 0) {
+                alert('Ingresa un tipo de cambio válido.');
+                return;
+            }
+            TIPO_CAMBIO = val;
+            localStorage.setItem('digiya_rate', String(val));
+            syncRateDisplays();
+            closeRateModal();
+            renderFeaturedHome();
+            applyFilters();
+            if (activeProduct) renderDetailPrices(activeProduct);
+            renderCart();
+        }
+
+        function openHeroVideoModal() {
+            document.getElementById('heroVideoUrlInput').value = localStorage.getItem('digiya_hero_video') || DEFAULT_HERO_VIDEO;
+            const modal = document.getElementById('heroVideoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHeroVideoModal() {
+            const modal = document.getElementById('heroVideoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveHeroVideoConfig(event) {
+            event.preventDefault();
+            const url = document.getElementById('heroVideoUrlInput').value.trim();
+            if (!url) return;
+            localStorage.setItem('digiya_hero_video', url);
+            applySavedHeroVideo();
+            closeHeroVideoModal();
+        }
+
+        function resetHeroVideoDefault() {
+            localStorage.removeItem('digiya_hero_video');
+            document.getElementById('heroVideoUrlInput').value = DEFAULT_HERO_VIDEO;
+            applySavedHeroVideo();
+            closeHeroVideoModal();
+        }
+
+        function updateProductPrice(id, newPriceBs, event) {
+            if (event) event.stopPropagation();
+            const price = Number(newPriceBs);
+            const product = products.find(item => item.id === id);
+            if (!product || !Number.isFinite(price) || price < 0) {
+                alert('Ingresa un precio válido mayor o igual a cero.');
+                return;
+            }
+            product.priceBs = price;
+            delete product.priceUsd;
+            if (!saveProducts()) return;
+            renderFeaturedHome();
+            applyFilters();
+            renderCart();
+            if (activeProduct && activeProduct.id === id) renderDetailPrices(activeProduct);
+        }
+
+        function renderImageSlots() {
+            const grid = document.getElementById('imgPreviewGrid');
+            const counter = document.getElementById('imgCounterLabel');
+            const clearAllBtn = document.getElementById('clearAllImgsBtn');
+            const dropzone = document.getElementById('dropzoneBox');
+            const dropTitle = document.getElementById('dropzoneTitle');
+            const urlWrapper = document.getElementById('urlInputWrapper');
+
+            const count = tempProductImages.length;
+            counter.innerText = `(${count}/${MAX_PRODUCT_IMAGES})`;
+
+            if (count > 0) {
+                grid.classList.remove('hidden');
+                grid.classList.add('grid');
+                clearAllBtn.classList.remove('hidden');
+                grid.innerHTML = tempProductImages.map((src, idx) => `
+                    <div class="relative aspect-video bg-base border ${idx === 0 ? 'border-brandOrange' : 'border-borderSubtle'} rounded-xl overflow-hidden group">
+                        <img src="${escapeHtml(src)}" alt="Imagen ${idx + 1}" class="w-full h-full object-contain p-1.5">
+                        <span class="absolute top-1.5 left-1.5 ${idx === 0 ? 'bg-brandOrange text-white' : 'bg-black/80 text-neutral-300 border border-borderSubtle'} text-[9px] font-extrabold px-2 py-0.5 rounded-full">
+                            ${idx === 0 ? 'Principal' : `#${idx + 1}`}
+                        </span>
+                        <div class="absolute top-1.5 right-1.5 flex items-center gap-1">
+                            ${idx > 0 ? `<button type="button" onclick="makeMainProductImage(${idx})" title="Poner como principal" class="w-6 h-6 rounded-full bg-black/80 hover:bg-brandOrange text-white text-[10px] flex items-center justify-center cursor-pointer transition-colors"><i class="fa-solid fa-star"></i></button>` : ''}
+                            <button type="button" onclick="removeProductImage(${idx})" title="Quitar imagen" class="w-6 h-6 rounded-full bg-black/80 hover:bg-red-600 text-white text-[10px] flex items-center justify-center cursor-pointer transition-colors">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                grid.classList.add('hidden');
+                grid.classList.remove('grid');
+                grid.innerHTML = '';
+                clearAllBtn.classList.add('hidden');
+            }
+
+            const remaining = MAX_PRODUCT_IMAGES - count;
+            if (remaining <= 0) {
+                dropzone.classList.add('hidden');
+                urlWrapper.classList.add('hidden');
+            } else {
+                dropzone.classList.remove('hidden');
+                urlWrapper.classList.remove('hidden');
+                dropTitle.innerText = count === 0
+                    ? `Haz clic o arrastra de 1 a ${MAX_PRODUCT_IMAGES} imágenes`
+                    : `Añadir más imágenes (te quedan ${remaining} espacio${remaining === 1 ? '' : 's'})`;
+            }
+        }
+
+        function removeProductImage(idx) {
+            tempProductImages.splice(idx, 1);
+            renderImageSlots();
+        }
+
+        function makeMainProductImage(idx) {
+            if (idx <= 0 || idx >= tempProductImages.length) return;
+            const [selected] = tempProductImages.splice(idx, 1);
+            tempProductImages.unshift(selected);
+            renderImageSlots();
+        }
+
+        function clearAllProductImages() {
+            tempProductImages = [];
+            document.getElementById('newProdFile').value = '';
+            document.getElementById('newProdImg').value = '';
+            renderImageSlots();
+        }
+
+        function addUrlImage() {
+            if (tempProductImages.length >= MAX_PRODUCT_IMAGES) {
+                alert(`Ya alcanzaste el máximo de ${MAX_PRODUCT_IMAGES} imágenes.`);
+                return;
+            }
+            const input = document.getElementById('newProdImg');
+            const rawUrl = input.value.trim();
+            if (!rawUrl) return;
+            try {
+                const parsed = new URL(rawUrl);
+                if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('Protocolo inválido');
+                tempProductImages.push(parsed.href);
+                input.value = '';
+                renderImageSlots();
+            } catch (err) {
+                alert('Ingresa una URL de imagen válida que comience con http:// o https://.');
+            }
+        }
+
+        function openAddProductModal() {
+            document.getElementById('editProdId').value = '';
+            document.getElementById('modalProductTitle').innerText = 'Añadir Nuevo Producto';
+            document.getElementById('saveProdBtn').innerText = 'Guardar Producto';
+            document.getElementById('newProdName').value = '';
+            document.getElementById('newProdCat').value = 'graficas';
+            document.getElementById('newProdSubCat').value = 'ninguno';
+            document.getElementById('newProdPrice').value = '';
+            document.getElementById('newProdOldPrice').value = '';
+            clearAllProductImages();
+            const modal = document.getElementById('addProductModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openEditProductModal(id, event) {
+            if (event) event.stopPropagation();
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+
+            const prices = getPrices(item);
+            document.getElementById('editProdId').value = item.id;
+            document.getElementById('modalProductTitle').innerText = 'Editar Producto';
+            document.getElementById('saveProdBtn').innerText = 'Actualizar Producto';
+            document.getElementById('newProdName').value = item.name;
+            document.getElementById('newProdCat').value = item.category;
+            document.getElementById('newProdSubCat').value = item.subCat || 'ninguno';
+            document.getElementById('newProdPrice').value = prices.bs;
+            document.getElementById('newProdOldPrice').value = item.oldPriceBs || (item.oldPriceUsd ? Math.round(item.oldPriceUsd * TIPO_CAMBIO) : '');
+            document.getElementById('newProdFile').value = '';
+            document.getElementById('newProdImg').value = '';
+
+            tempProductImages = Array.isArray(item.imagenes) ? item.imagenes.slice(0, MAX_PRODUCT_IMAGES) : [];
+            renderImageSlots();
+
+            const modal = document.getElementById('addProductModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddProductModal() {
+            const modal = document.getElementById('addProductModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function compressSingleImage(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('Archivo no válido'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = event => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxDim = 550;
+                        let w = img.width, h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                            else { w = Math.round(w * maxDim / h); h = maxDim; }
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/webp', 0.78));
+                    };
+                    img.onerror = () => reject(new Error('No se pudo procesar la imagen'));
+                    img.src = event.target.result;
+                };
+                reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function processMultipleImageFiles(fileList) {
+            const remaining = MAX_PRODUCT_IMAGES - tempProductImages.length;
+            if (remaining <= 0) {
+                alert(`Ya tienes el máximo de ${MAX_PRODUCT_IMAGES} imágenes.`);
+                return;
+            }
+            const filesArray = Array.from(fileList);
+            if (filesArray.length > remaining) {
+                alert(`Solo se tomarán las primeras ${remaining} imagen(es) para no pasar el límite de ${MAX_PRODUCT_IMAGES}.`);
+            }
+            const selected = filesArray.slice(0, remaining);
+            for (const file of selected) {
+                try {
+                    const compressed = await compressSingleImage(file);
+                    if (tempProductImages.length < MAX_PRODUCT_IMAGES) {
+                        tempProductImages.push(compressed);
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+            renderImageSlots();
+        }
+
+        function convertImageFiles(input) {
+            if (!input.files || input.files.length === 0) return;
+            processMultipleImageFiles(input.files).finally(() => {
+                input.value = '';
+            });
+        }
+
+        function handleDragOver(event) {
+            event.preventDefault();
+            document.getElementById('dropzoneBox').classList.add('border-brandOrange', 'bg-surfaceHover');
+        }
+
+        function handleDragLeave(event) {
+            event.preventDefault();
+            document.getElementById('dropzoneBox').classList.remove('border-brandOrange', 'bg-surfaceHover');
+        }
+
+        function handleDropImage(event) {
+            event.preventDefault();
+            document.getElementById('dropzoneBox').classList.remove('border-brandOrange', 'bg-surfaceHover');
+            if (event.dataTransfer.files && event.dataTransfer.files.length > 0) {
+                processMultipleImageFiles(event.dataTransfer.files);
+            }
+        }
+
+        function handleSaveProduct(event) {
+            event.preventDefault();
+
+            const pendingUrl = document.getElementById('newProdImg').value.trim();
+            if (pendingUrl && tempProductImages.length < MAX_PRODUCT_IMAGES) {
+                try {
+                    const parsed = new URL(pendingUrl);
+                    if (['http:', 'https:'].includes(parsed.protocol)) {
+                        tempProductImages.push(parsed.href);
+                        document.getElementById('newProdImg').value = '';
+                    }
+                } catch (e) {
+                    alert('La URL escrita no es válida. Debe empezar con http:// o https://.');
+                    return;
+                }
+            }
+
+            const editId = document.getElementById('editProdId').value;
+            const name = document.getElementById('newProdName').value.trim();
+            const category = document.getElementById('newProdCat').value;
+            const subCategory = document.getElementById('newProdSubCat').value;
+            const price = Number(document.getElementById('newProdPrice').value);
+            const oldPriceRaw = document.getElementById('newProdOldPrice').value.trim();
+            const oldPrice = oldPriceRaw !== '' ? Number(oldPriceRaw) : null;
+
+            if (!name || !Number.isFinite(price) || price < 0) {
+                alert('Completa el nombre y un precio válido mayor o igual a cero.');
+                return;
+            }
+
+            const categoryLabels = {
+                graficas: 'Tarjetas Gráficas',
+                procesadores: 'Procesadores',
+                placas: 'Placas Madre',
+                ram: 'Memorias RAM',
+                almacenamiento: 'SSD y Almacenamiento',
+                laptops: 'Laptops',
+                perifericos: 'Periféricos Gaming'
+            };
+
+            const finalImages = tempProductImages.length > 0
+                ? tempProductImages.slice(0, MAX_PRODUCT_IMAGES)
+                : ['img/custom-product.webp'];
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === Number(editId));
+                if (idx !== -1) {
+                    products[idx].name = name;
+                    products[idx].category = category;
+                    products[idx].subCat = category === 'perifericos' && subCategory !== 'ninguno' ? subCategory : null;
+                    products[idx].catLabel = categoryLabels[category];
+                    products[idx].priceBs = price;
+                    delete products[idx].priceUsd;
+                    if (oldPrice !== null && Number.isFinite(oldPrice) && oldPrice > price) {
+                        products[idx].oldPriceBs = oldPrice;
+                    } else {
+                        delete products[idx].oldPriceBs;
+                    }
+                    delete products[idx].oldPriceUsd;
+                    products[idx].imagenes = finalImages;
+                    cardImgState[products[idx].id] = 0;
+                }
+            } else {
+                const newObj = {
+                    id: Date.now(),
+                    name,
+                    brand: 'DIGIYA!',
+                    category,
+                    subCat: category === 'perifericos' && subCategory !== 'ninguno' ? subCategory : null,
+                    catLabel: categoryLabels[category],
+                    condition: 'Nuevo',
+                    priceBs: price,
+                    tags: [],
+                    imagenes: finalImages,
+                    youtubeId: '',
+                    summary: 'Producto añadido por administración.',
+                    specs: { Garantía: '1 año' },
+                    rating: '5.0 ★',
+                    reviews: []
+                };
+                if (oldPrice !== null && Number.isFinite(oldPrice) && oldPrice > price) {
+                    newObj.oldPriceBs = oldPrice;
+                }
+                products.unshift(newObj);
+            }
+
+            if (!saveProducts()) return;
+            closeAddProductModal();
+            tempProductImages = [];
+            renderFeaturedHome();
+            applyFilters();
+            renderCart();
+        }
+
+        function deleteProduct(id, event) {
+            if (event) event.stopPropagation();
+            const item = products.find(p => p.id === id);
+            if (!item || !confirm(`¿Eliminar "${item.name}" del catálogo?`)) return;
+            const idx = products.findIndex(p => p.id === id);
+            if (idx !== -1) {
+                products.splice(idx, 1);
+                cart = cart.filter(c => c.id !== id);
+                saveProducts();
+                renderFeaturedHome();
+                applyFilters();
+                renderCart();
+            }
+        }
+
+        // Inicializar vista según URL y carrito
+        handleRouteFromUrl();
+        renderCart();
+    </script>
+
+    <!-- FIREBASE AUTH + FIRESTORE REAL-TIME SYNC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB5jez4SQOvJ6SIUk9ivgmJyV7RRYfWVCc",
+            authDomain: "digiya-tech-store.firebaseapp.com",
+            projectId: "digiya-tech-store",
+            storageBucket: "digiya-tech-store.firebasestorage.app",
+            messagingSenderId: "258900937636",
+            appId: "1:258900937636:web:73a3905dbbbdbd23c6cf31"
+        };
+
+        const ALLOWED_ADMIN_UIDS = [
+            "4Z82HgITKsfCuLlQ1h8FvOGM03R2",
+            "0XGi23XkVDgJp4oP2qHGG9DGtty2"
+        ];
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storeDocRef = doc(db, "storefront", "digiya_main");
+
+        let hasHydratedFromCloud = false;
+
+        function setAdminSessionState(active) {
+            isAdmin = active;
+            window.isAdmin = active;
+            document.body.classList.toggle("admin-mode", active);
+            const topBar = document.getElementById("adminTopBar");
+            if (topBar) topBar.classList.toggle("hidden", !active);
+            if (typeof applyFilters === "function") applyFilters();
+        }
+
+        window.triggerAdminLogin = function () {
+            if (auth.currentUser && ALLOWED_ADMIN_UIDS.includes(auth.currentUser.uid)) {
+                setAdminSessionState(true);
+                return;
+            }
+            const errEl = document.getElementById("adminLoginError");
+            if (errEl) {
+                errEl.textContent = "";
+                errEl.classList.add("hidden");
+            }
+            const modal = document.getElementById("adminLoginModal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                document.getElementById("adminEmailInput")?.focus();
+            }
+        };
+
+        window.closeAdminLoginModal = function () {
+            const modal = document.getElementById("adminLoginModal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        };
+
+        window.submitAdminLogin = async function (event) {
+            event.preventDefault();
+            const email = document.getElementById("adminEmailInput")?.value.trim() || "";
+            const password = document.getElementById("adminPasswordInput")?.value || "";
+            const errEl = document.getElementById("adminLoginError");
+            const btnEl = document.getElementById("adminLoginSubmitBtn");
+
+            if (errEl) {
+                errEl.textContent = "";
+                errEl.classList.add("hidden");
+            }
+            if (btnEl) btnEl.disabled = true;
+
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                if (!ALLOWED_ADMIN_UIDS.includes(cred.user.uid)) {
+                    await signOut(auth);
+                    throw new Error("UNAUTHORIZED_UID");
+                }
+                window.closeAdminLoginModal();
+                setAdminSessionState(true);
+            } catch (err) {
+                if (errEl) {
+                    errEl.textContent = err.message === "UNAUTHORIZED_UID"
+                        ? "Esta cuenta no está autorizada como administrador."
+                        : "Correo o contraseña incorrectos.";
+                    errEl.classList.remove("hidden");
+                }
+            } finally {
+                if (btnEl) btnEl.disabled = false;
+            }
+        };
+
+        window.adminLogout = async function () {
+            try {
+                await signOut(auth);
+            } catch (err) {
+                console.error("Error al cerrar sesión:", err);
+            }
+            setAdminSessionState(false);
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user && ALLOWED_ADMIN_UIDS.includes(user.uid)) {
+                setAdminSessionState(true);
+            } else {
+                if (user) await signOut(auth);
+                setAdminSessionState(false);
+            }
+        });
+
+        async function syncStoreToFirestore() {
+            const user = auth.currentUser;
+            if (!user || !ALLOWED_ADMIN_UIDS.includes(user.uid)) return;
+            try {
+                await setDoc(storeDocRef, {
+                    products,
+                    rate: TIPO_CAMBIO,
+                    heroVideo: localStorage.getItem("digiya_hero_video") || DEFAULT_HERO_VIDEO,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {
+                console.error("Error guardando en Firestore:", err);
+            }
+        }
+
+        const originalSaveProducts = window.saveProducts;
+        window.saveProducts = function () {
+            const ok = typeof originalSaveProducts === "function" ? originalSaveProducts() : true;
+            if (ok) syncStoreToFirestore();
+            return ok;
+        };
+
+        const originalSaveExchangeRate = window.saveExchangeRate;
+        window.saveExchangeRate = function (event) {
+            if (typeof originalSaveExchangeRate === "function") originalSaveExchangeRate(event);
+            syncStoreToFirestore();
+        };
+
+        const originalSaveHeroVideoConfig = window.saveHeroVideoConfig;
+        window.saveHeroVideoConfig = function (event) {
+            if (typeof originalSaveHeroVideoConfig === "function") originalSaveHeroVideoConfig(event);
+            syncStoreToFirestore();
+        };
+
+        const originalResetHeroVideoDefault = window.resetHeroVideoDefault;
+        window.resetHeroVideoDefault = function () {
+            if (typeof originalResetHeroVideoDefault === "function") originalResetHeroVideoDefault();
+            syncStoreToFirestore();
+        };
+
+        onSnapshot(storeDocRef, (snap) => {
+            if (!snap.exists()) {
+                if (!hasHydratedFromCloud && auth.currentUser && ALLOWED_ADMIN_UIDS.includes(auth.currentUser.uid)) {
+                    hasHydratedFromCloud = true;
+                    syncStoreToFirestore();
+                }
+                return;
+            }
+            hasHydratedFromCloud = true;
+            const data = snap.data() || {};
+            let changed = false;
+
+            if (Array.isArray(data.products) && data.products.length > 0) {
+                products.splice(0, products.length, ...data.products);
+                localStorage.setItem("digiya_products", JSON.stringify(products));
+                changed = true;
+            }
+            if (typeof data.rate === "number" && Number.isFinite(data.rate) && data.rate > 0) {
+                TIPO_CAMBIO = data.rate;
+                localStorage.setItem("digiya_rate", String(data.rate));
+                if (typeof syncRateDisplays === "function") syncRateDisplays();
+                changed = true;
+            }
+            if (typeof data.heroVideo === "string" && data.heroVideo.trim() !== "") {
+                localStorage.setItem("digiya_hero_video", data.heroVideo.trim());
+                if (typeof applySavedHeroVideo === "function") applySavedHeroVideo();
+            }
+
+            if (changed) {
+                if (typeof renderFeaturedHome === "function") renderFeaturedHome();
+                if (typeof applyFilters === "function") applyFilters();
+                if (typeof renderCart === "function") renderCart();
+                if (activeProduct && typeof renderDetailPrices === "function") {
+                    const updatedItem = products.find((p) => p.id === activeProduct.id);
+                    if (updatedItem) {
+                        activeProduct = updatedItem;
+                        renderDetailPrices(updatedItem);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
